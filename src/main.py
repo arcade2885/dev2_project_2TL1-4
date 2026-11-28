@@ -25,10 +25,11 @@ def main():
         print("\nMenu principal :")
         print("1. gérer les équipes")
         print("2. Afficher les équipes existantes")
-        print("3. Question")
-        print("4. Quitter le jeu")
+        print("3. modifier scores")
+        print("4. Question")
+        print("5. Quitter le jeu")
         
-        input_choice = input("Choisissez une option (1-6) : ")
+        input_choice = input("Choisissez une option (1-5) : ")
         if input_choice == "1":
             gerer_equipes()
             
@@ -36,6 +37,8 @@ def main():
             list_equipes(mes_equipes)
                     
         elif input_choice == "3":
+            modifier_points()
+        elif input_choice == "4":
             while True:
                 #question = question()
                 question.estAffichee = False # a changer plus tard 
@@ -58,7 +61,7 @@ def main():
                 elif sub_choice == "2":
                     break
 
-        elif input_choice == "4":
+        elif input_choice == "5":
             end_game()
             break
             
@@ -108,7 +111,48 @@ def gerer_equipes():
         else:
             print("Option invalide.")
             
-
+def modifier_points():
+    while True :
+        print("\n1. ajouter points \n2. retirer points \n3. quitter")
+        choix = input("choisissez une option 1-3: ")            
+        if choix == "1":
+            list_equipes(mes_equipes)
+            try:
+                choix_equipe =int(input("choix d'equipe: "))
+            except ValueError:
+                print('id non valide')
+            
+            try:
+                nbr_point = int(input("\npoint a ajouter: "))
+            except ValueError:
+                print('chiffre non valide')
+            for equipe in mes_equipes:
+                    if equipe.id == choix_equipe:
+                        equipe.ajouterPoints(nbr_point)
+            save_data(mes_equipes)
+        elif choix == "2":
+            print(afficher_classement(mes_equipes))
+            try:
+                choix_equipe =int(input("choix d'equipe: "))
+            except ValueError:
+                print('id non valide')
+            try:
+                nbr_point = int(input("\npoint a retirer: "))
+            except ValueError:
+                print('chiffre non valide')
+            for equipe in mes_equipes:
+                    if equipe.id == choix_equipe:
+                        equipe.ajouterPoints(nbr_point)
+            save_data(mes_equipes)
+        elif choix == "3":
+            break
+        else:
+            print("invalid input")
+                  
+                          
+                
+            
+            
 def add_points(jocker):
     """
     Pre:mes_equipes contient des objets équipe avec un identifiant et
