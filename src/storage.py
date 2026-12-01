@@ -39,7 +39,7 @@ def load_data_equipe(data_equipe = DATA_FILE_EQUIPE) :
         return []
 
 def load_data_question(data_question = DATA_FILE_QUESTION) :
-    """if not data_question.exists():
+    if not data_question.exists():
         print('no data')
         return []
 
@@ -54,8 +54,7 @@ def load_data_question(data_question = DATA_FILE_QUESTION) :
             return questions
     except (json.JSONDecodeError, OSError):
         print("ERROR")
-        return []"""
-    load_data_equipe(data_question)
+        return []
 #save_data({"equipes":[1,2,3,4]})
 #print(load_data())
 
@@ -74,11 +73,10 @@ def save_data_equipe(listEquipes: list, data_equipe =DATA_FILE_EQUIPE):
         json.dump(data, file)
 
 def save_data_question(listQuestions: list,data_question =DATA_FILE_QUESTION ):
-    '''DATA_DIR.mkdir(parents=True,exist_ok=True)
+    DATA_DIR.mkdir(parents=True,exist_ok=True)
     data ={"questions": [q.to_dict() for q in listQuestions]}
     with open(data_question, "w", encoding="utf-8") as file:
-        json.dump(data, file)'''
-    save_data_equipe(listQuestions,data_question)
+        json.dump(data, file)
 
 
 

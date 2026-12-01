@@ -14,12 +14,12 @@ def save_data(listEquipes: list):
     save_data_equipe(listEquipes)
 
 mes_equipes = load_data()
-
+mes_questions = load_data_question()
 
 def main():
     # mes_equipes = load_data()
     # jocker_active = False
-    mes_questions = load_data_question()
+    #mes_questions = load_data_question()
     while True:
         # mes_equipes = load_data()
         print("\nMenu principal :")
