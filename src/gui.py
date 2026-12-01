@@ -3,108 +3,146 @@ from joker import activer_joker
 from classement import afficher_classement
 from tkinter import ttk
 
-def gui(equipes, question, participations, mes_questions):
-    SoireQuiz = tk.Tk()
-    SoireQuiz.title("Soiré Quiz")
-    SoireQuiz.geometry("700x400")
-    SoireQuiz.resizable(False, False)
+def gui(equipes, question, participations, mes_questions, menu_actions):
+    fenetre = tk.Tk()
+    fenetre.title("Menu principal")
+    fenetre.geometry("500x400")
+    fenetre.resizable(False, False)
 
     def vider_fenetre():
-        for widget in SoireQuiz.winfo_children():
+        for widget in fenetre.winfo_children():
             widget.destroy()
+
+    def afficher_menu_principal():
+        vider_fenetre()
+        fenetre.title("Menu principal")
+        fenetre.geometry("500x400")
+
+        tk.Label(fenetre, text="Menu Principal").pack(pady=10)
+        options = (
+            ("Gérer les équipes", menu_actions["gerer_equipes"]),
+            ("Afficher les équipes existantes", menu_actions["afficher_equipes"]),
+            ("Modifier scores", menu_actions["modifier_points"]),
+            ("Question", afficher_quiz),
+            ("ajouter question", menu_actions["ajouter_question"]),
+            ("Quitter le jeu", quitter),
+        )
+        for texte, action in options:
+            tk.Button(fenetre, text=texte, command=action).pack(pady=5)
 
     def afficher_questions():
         vider_fenetre()
-
-        tk.Label(SoireQuiz, text="Choisissez une question").pack(pady=10)
+        fenetre.title("Questions")
+        tk.Label(fenetre, text="Choisissez une question").pack(pady=10)
 
         liste = [q.question for q in mes_questions]
-
-        choix = ttk.Combobox(SoireQuiz, values=liste, state="readonly",width=80)
+        choix = ttk.Combobox(fenetre, values=liste, state="readonly", width=80)
         choix.current(0)
         choix.pack(pady=10)
 
-        def confirmer():
-            afficher_question(choix.current())
-
         tk.Button(
-            SoireQuiz,
+            fenetre,
             text="Confirmer",
-            command=confirmer
+            command=lambda: afficher_question(choix.current()),
         ).pack(pady=10)
-
-    def afficher_question(i):
-        vider_fenetre()
-
-        tk.Label(
-            SoireQuiz,
-            text=mes_questions[i].question
-        ).pack()
-
         tk.Button(
-            SoireQuiz,
+            fenetre,
+            text="Retour au menu principal",
+            command=afficher_menu_principal,
+        ).pack(pady=5)
+
+    def afficher_question(index):
+        vider_fenetre()
+        fenetre.title("Question")
+
+        tk.Label(fenetre, text=mes_questions[index].question).pack(pady=10)
+        tk.Button(
+            fenetre,
             text="Afficher la réponse",
-            command=lambda: afficher_reponse(i)
-        ).pack()
+            command=lambda: afficher_reponse(index),
+        ).pack(pady=5)
         tk.Button(
-            SoireQuiz,
+            fenetre,
             text="Retour",
-            command=afficher_questions
-        ).pack()
+            command=afficher_questions,
+        ).pack(pady=5)
 
-    def afficher_reponse(i):
+    def afficher_reponse(index):
         vider_fenetre()
+        fenetre.title("Réponse")
 
         tk.Label(
-            SoireQuiz,
-            text="Réponse : " + mes_questions[i].reponse
+            fenetre,
+            text="Réponse : " + mes_questions[index].reponse,
         ).pack(pady=20)
-
         tk.Button(
-            SoireQuiz,
-            text="Retour au terminal",
-            command=SoireQuiz.destroy
+            fenetre,
+            text="Retour au menu principal",
+            command=afficher_menu_principal,
+        ).pack(pady=5)
+
+    def afficher_quiz():
+        vider_fenetre()
+        fenetre.title("Soiré Quiz")
+        fenetre.geometry("700x400")
+
+        texte_equipes = "\n".join(f"{e.id} {e.nom}" for e in equipes)
+        tk.Label(fenetre, text="Equipe : " + texte_equipes).pack()
+        tk.Label(
+            fenetre,
+            text=(
+                "Entrez le numéro de l'équipe qui souhaite utiliser son joker :\n"
+                "(Si aucune équipe ne souhaite utiliser son joker, appuyez sur "
+                "Continuer sans entrer de numéro.)"
+            ),
         ).pack()
 
-    txtEquipes = ""
-    i = 0
-    for e in equipes:
-        txtEquipes = txtEquipes + str(e.id) + " " + e.nom + "\n"
-        i = i + 1
+        boite = tk.Entry(fenetre)
+        boite.pack()
+        message = tk.Label(fenetre, text="")
+        message.pack()
+        classement = tk.Label(fenetre, text=afficher_classement(equipes))
+        classement.pack()
 
-
-    tk.Label(SoireQuiz, text="Equipe : " + txtEquipes).pack()
-    tk.Label(SoireQuiz, text="Entrez le numéro de l'équipe qui souhaite utilisée sont joker : \n(Si aucune équipe souhaite utilisé sont joker appuyer simple sur continue sans introduire de numéro dans la boite)").pack()
-    
-    boite = tk.Entry(SoireQuiz)
-    boite.pack()
-
-    mess = tk.Label(SoireQuiz, text="")
-    mess.pack()
-
-    classement = tk.Label(SoireQuiz, text=afficher_classement(equipes))
-    classement.pack()
-        
-    def bouton_joker():
-        try:
-            num = int(boite.get())
-        except ValueError:
-            mess.config(text="Numéro pas valide!!")
-            return
-
-        for e in equipes:
-            if e.id == num:
-                mess.config(text=activer_joker(e, question, participations[e.id]))
-                classement.config(text=afficher_classement(equipes))
+        def bouton_joker():
+            try:
+                num = int(boite.get())
+            except ValueError:
+                message.config(text="Numéro pas valide!!")
                 return
 
-        mess.config(text="Numéro pas valide!!")
+            for equipe in equipes:
+                if equipe.id == num:
+                    message.config(
+                        text=activer_joker(
+                            equipe, question, participations[equipe.id]
+                        )
+                    )
+                    classement.config(text=afficher_classement(equipes))
+                    return
 
+            message.config(text="Numéro pas valide!!")
 
+        tk.Button(
+            fenetre,
+            text="Activer joker",
+            command=bouton_joker,
+        ).pack()
+        tk.Button(
+            fenetre,
+            text="Continuer",
+            command=afficher_questions,
+        ).pack()
+        tk.Button(
+            fenetre,
+            text="Retour au menu principal",
+            command=afficher_menu_principal,
+        ).pack(pady=5)
 
+    def quitter():
+        menu_actions["quitter"]()
+        fenetre.destroy()
 
-    # les 2 boutton pour continuer et passer a la suite du quiz il faut appuyer sur continuer et la suite du quiz continue dans le terminal
-    tk.Button(SoireQuiz, text="Activer joker", command=bouton_joker).pack()
-    tk.Button(SoireQuiz, text="Continuer", command=afficher_questions).pack()
-
-    SoireQuiz.mainloop()
+    fenetre.protocol("WM_DELETE_WINDOW", quitter)
+    afficher_menu_principal()
+    fenetre.mainloop()

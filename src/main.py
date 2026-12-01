@@ -17,47 +17,28 @@ mes_equipes = load_data()
 mes_questions = load_data_question()
 
 def main():
-    while True:
-        print("\nMenu principal :")
-        print("1. Gérer les équipes")
-        print("2. Afficher les équipes existantes")
-        print("3. Modifier scores")
-        print("4. Question")
-        print("5. ajouter question")
-        print("6. Quitter le jeu")
-        
-        input_choice = input("Choisissez une option (1-6) : ")
-        if input_choice == "1":
-            gerer_equipes()
-            
-        elif input_choice == "2":
-            list_equipes(mes_equipes)
-                    
-        elif input_choice == "3":
-            modifier_points()
-        elif input_choice == "4":
-            while True:
-                participations = {}
-                for e in mes_equipes:
-                    p = Participation()
-                    p.jokerActif = False # a changer plus tard
-                    participations[e.id] = p
+    participations = {}
 
-                gui(mes_equipes, question, participations, mes_questions)
-                # add_points(jocker_active)
-                print(afficher_classement(mes_equipes))
-                print("\n1. Continuer avec une autre question")
-                print("2. Retour au menu principal")
-                sub_choice = input("Choisissez une option (1-2) : ")
-                if sub_choice == "1":
-                    continue
-                elif sub_choice == "2":
-                    break
-        elif input_choice == "5":
-            ajouter_question()
-        elif input_choice == "6":
-            end_game()
-            break
+    def actualiser_participations():
+        participations.clear()
+        for equipe in mes_equipes:
+            participation = Participation()
+            participation.jokerActif = False
+            participations[equipe.id] = participation
+
+    def gerer_equipes_depuis_menu():
+        gerer_equipes()
+        actualiser_participations()
+
+    actualiser_participations()
+    menu_actions = {
+        "gerer_equipes": gerer_equipes_depuis_menu,
+        "afficher_equipes": lambda: list_equipes(mes_equipes),
+        "modifier_points": modifier_points,
+        "ajouter_question": ajouter_question,
+        "quitter": end_game,
+    }
+    gui(mes_equipes, question, participations, mes_questions, menu_actions)
             
 def gerer_equipes():
     while True:
