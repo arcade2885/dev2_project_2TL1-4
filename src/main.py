@@ -27,9 +27,10 @@ def main():
         print("2. Afficher les équipes existantes")
         print("3. Modifier scores")
         print("4. Question")
-        print("5. Quitter le jeu")
+        print("5. ajouter question")
+        print("6. Quitter le jeu")
         
-        input_choice = input("Choisissez une option (1-5) : ")
+        input_choice = input("Choisissez une option (1-6) : ")
         if input_choice == "1":
             gerer_equipes()
             
@@ -60,8 +61,9 @@ def main():
                     continue
                 elif sub_choice == "2":
                     break
-
         elif input_choice == "5":
+            ajouter_question()
+        elif input_choice == "6":
             end_game()
             break
             
@@ -131,7 +133,7 @@ def modifier_points():
                         equipe.ajouterPoints(nbr_point)
             save_data(mes_equipes)
         elif choix == "2":
-            print(afficher_classement(mes_equipes))
+            list_equipes(mes_equipes)
             try:
                 choix_equipe =int(input("Choix d'equipe: "))
             except ValueError:
@@ -142,7 +144,7 @@ def modifier_points():
                 print('Chiffre non valide')
             for equipe in mes_equipes:
                     if equipe.id == choix_equipe:
-                        equipe.ajouterPoints(nbr_point)
+                        equipe.retirerPoints(nbr_point)
             save_data(mes_equipes)
         elif choix == "3":
             break
@@ -150,7 +152,22 @@ def modifier_points():
             print("Invalid input")
                   
                           
-                
+        
+def ajouter_question():
+    question_txt = input("entré la question: ")
+    reponse_txt = input("entré la réponse: ")
+    try:
+        nbr_point = int(input('nombre de points: '))
+    except ValueError:
+        print("pas un nombre")
+    add_diff = input('ajouter difficulter oui/non: ')
+    difficulter =""
+    if add_diff == "oui":
+        difficulter = input('difficulter')
+    mes_questions.append(CreerQuestion(question_txt,reponse_txt,nbr_point,difficulter))
+    save_data_question(mes_questions)
+
+        
             
             
 def add_points(jocker):
