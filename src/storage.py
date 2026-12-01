@@ -20,11 +20,6 @@ def load_data_equipe(data_equipe = DATA_FILE_EQUIPE) :
     if not data_equipe.exists():
         print('no data')
         return []
-
-#   try:
-#        with open(DATA_FILE, "r",encoding="utf-8") as file:
-#            return json.load(file)
-
     try:
          with open(data_equipe, "r", encoding="utf-8") as file:
             data = json.load(file)
@@ -37,6 +32,7 @@ def load_data_equipe(data_equipe = DATA_FILE_EQUIPE) :
     except (json.JSONDecodeError, OSError):
         print("ERROR")
         return []
+
 
 def load_data_question(data_question = DATA_FILE_QUESTION) :
     if not data_question.exists():
@@ -55,8 +51,7 @@ def load_data_question(data_question = DATA_FILE_QUESTION) :
     except (json.JSONDecodeError, OSError):
         print("ERROR")
         return []
-#save_data({"equipes":[1,2,3,4]})
-#print(load_data())
+    
 
 def save_data_equipe(listEquipes: list, data_equipe =DATA_FILE_EQUIPE):
     """Enregistre la liste d'équipes dans le fichier JSON.
@@ -77,33 +72,3 @@ def save_data_question(listQuestions: list,data_question =DATA_FILE_QUESTION ):
     data ={"questions": [q.to_dict() for q in listQuestions]}
     with open(data_question, "w", encoding="utf-8") as file:
         json.dump(data, file)
-
-
-
-
-"""
-
-q1="Quel est la capitale du Congo ?"
-q2="Quel est la capitale de Chine ?"
-q3="Quel est la capitale de la Colombie ?"
-
-listeQuestion=[q1,q2,q3]
-
-r1="Brazzaville"
-r2="Pékin"
-r3="Bogota"
-
-listeReponse=[r1,r2,r3]
-
-d1 = "Facile"
-d2 = "Facile"
-d3 = "Moyenne"
-
-listeDifficulte = [d1, d2, d3]
-listeQuestion = []
-listeQuestion.append(CreerQuestion(q1, r1,1, d1))
-listeQuestion.append(CreerQuestion(q2, r2,1, d2))
-listeQuestion.append(CreerQuestion(q3, r3,2, d3))
-save_data_question(listeQuestion)
-
-"""
