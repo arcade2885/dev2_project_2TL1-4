@@ -14,7 +14,9 @@ def activer_joker(equipe, question, participation):
 
 def utiliser_joker(equipes, question, participations):
     choix = input("Activé le joker pour une equipé ? oui/non : ")
-
+    state_jocker = False
+    if choix == "oui":
+        state_jocker = True
     while choix == "oui":
         nb = 0
         for e in equipes:
@@ -34,3 +36,5 @@ def utiliser_joker(equipes, question, participations):
             print(message)
 
         choix = input("Une autre equipe souhaite utilisé son joker ? oui/non : ")
+    return state_jocker
+        
