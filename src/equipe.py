@@ -39,7 +39,7 @@ class Equipe:
         )
 
 def CreerEquipe():
-    a = input("introduit le nom de l'équipe: ")
+    a = input("Introduit le nom de l'équipe: ")
     New_equipe = Equipe(a)
     print(f"{New_equipe} a ete creer")
     return New_equipe
@@ -95,13 +95,13 @@ def supp_equipe(mes_equipes:list,Id_equipe:int)->list:
 
 
 def supp_toutes_equipes(mes_equipes):
-    confirmation = input("sur de vouloir supprimer tout les equipe et leurs donné ? oui/non : ")
+    confirmation = input("Etes vous sur de vouloir supprimer tout les equipe et leurs donné ? oui/non : ")
     if confirmation == "oui":
-        double_confirm = input("toute les equipe sont entrain d'etre supprimer etes vous vraiment sur aucun retour en arriere possible")
+        double_confirm = input("Toute les equipe sont entrain d'etre supprimer etes vous vraiment sur aucun retour en arriere possible")
         if double_confirm == "oui":
             mes_equipes.clear()
             Equipe.id = itertools.count(1)  # reset les id aussi pour repartir de 1
-            print("toute les equipe supprimer")
+            print("Toute les equipe supprimer")
 
 
 def renommer_equipe(mes_equipes):

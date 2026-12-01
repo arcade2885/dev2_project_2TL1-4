@@ -1,19 +1,19 @@
 
 def activer_joker(equipe, question, participation):
     if equipe.jokerUtilise:
-        return "refus du joker. joker déjà utiliser"
+        return "Refus du joker. joker déjà utiliser"
     if question.estAffichee:
-         return "refus du joker. question déjà afficher"
+         return "Refus du joker. question déjà afficher"
     if  question.estPariable:
-         return "refus du joker. question est pariable"
+         return "Refus du joker. question est pariable"
 
     equipe.utiliserJoker()
     participation.jokerActif = True
-    return "joker accepter et activé"
+    return "Joker accepter et activé"
     
 
 def utiliser_joker(equipes, question, participations):
-    choix = input("activé le joker pour une equipé ? oui/non : ")
+    choix = input("Activé le joker pour une equipé ? oui/non : ")
 
     while choix == "oui":
         nb = 0
