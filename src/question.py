@@ -1,8 +1,10 @@
 import itertools
 
 class question:
-    def __init__(self, question: str, reponse: str, points: int, difficulte: str = ""):
-        self.__id = next(itertools.count())
+    _id_counter = itertools.count()
+
+    def __init__(self, question: str, reponse: str, points: int, difficulte: str = "", question_id: int = None):
+        self.__id = next(type(self)._id_counter) if question_id is None else question_id
         self.__question = question
         self.__reponse = reponse
         self.__points = points
