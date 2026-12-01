@@ -188,7 +188,7 @@ def add_points(jocker):
     for equipe in mes_equipes:
         if equipe.id == input_choice:  
             points = 1
-            if jocker[equipe.id].jokerActif:
+            if jocker:
                 points *= 2
             equipe.ajouterPoints(points)
             print(f"\n{points} points ajoutés à l'équipe {equipe.nom}.")
@@ -257,7 +257,60 @@ def end_game():
     save_data(mes_equipes)
 
 
+def main_terminal():
+    # mes_equipes = load_data()
+    jocker_active = False
+    #mes_questions = load_data_question()
+    while True:
+        # mes_equipes = load_data()
+        print("\nMenu principal :")
+        print("1. Gérer les équipes")
+        print("2. Afficher les équipes existantes")
+        print("3. Modifier scores")
+        print("4. Question")
+        print("5. ajouter question")
+        print("6. Quitter le jeu")
+        
+        input_choice = input("Choisissez une option (1-6) : ")
+        if input_choice == "1":
+            gerer_equipes()
+            
+        elif input_choice == "2":
+            list_equipes(mes_equipes)
+                    
+        elif input_choice == "3":
+            modifier_points()
+        elif input_choice == "4":
+            while True:
+                #question = question()
+                question.estAffichee = False # a changer plus tard 
+                question.estPariable = False # a changer plus tard 
+                participations = []
+                for e in mes_equipes:
+                    p = Participation()
+                    p.jokerActif = False # a changer plus tard
+                    participations = participations + [p]
 
+                jocker_active =utiliser_joker(mes_equipes, question, participations)
+
+                choix = afficherQuestion(mes_questions)
+                afficherReponse(choix, mes_questions)
+                add_points(jocker_active)
+                print(afficher_classement(mes_equipes))
+                print("\n1. Continuer avec une autre question")
+                print("2. Retour au menu principal")
+                sub_choice = input("Choisissez une option (1-2) : ")
+                if sub_choice == "1":
+                    continue
+                elif sub_choice == "2":
+                    break
+        elif input_choice == "5":
+            ajouter_question()
+        elif input_choice == "6":
+            end_game()
+            break
 
 if __name__ == "__main__":
-    main()
+    affichage = input('gui or terminal ? ')
+    if affichage == "gui" :main()
+    if affichage == "terminal" : main_terminal()
