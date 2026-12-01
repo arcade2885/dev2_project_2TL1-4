@@ -7,8 +7,6 @@ class Equipe:
     id = itertools.count(1)
     def __init__(self, nom:str, scoreTotal=0, jokerUtilise=False, equipe_id=None):
         self.id = next(Equipe.id) if equipe_id is None else equipe_id
-        #if nom is in SoireeQuiz:
-            #raise SameNameError("Ce nom d'équipe exsite déja")
         self.nom = nom
         self.scoreTotal = scoreTotal
         self.jokerUtilise = jokerUtilise
@@ -43,28 +41,6 @@ def CreerEquipe():
     New_equipe = Equipe(a)
     print(f"{New_equipe} a ete creer")
     return New_equipe
-'''
-def main():
-    a = Equipe("A")
-    b = Equipe("B")
-    test = Equipe('test')
-    print(a.nom)
-    print(a.id)
-    print(a.scoreTotal)
-    print(a.ajouterPoints(3))
-    print(a.ajouterPoints())
-    print(a.retirerPoints(2))
-    print(a.scoreTotal)
-    print(a.jokerUtilise)
-    print(b.nom)
-    print(b.id)
-    print(a)
-    CreerEquipe()
-    save_data([a,b])
-
-if __name__ == "__main__":
-    main()
-'''
 
 def list_equipes(mes_equipes):
     if not mes_equipes:
@@ -105,9 +81,7 @@ def supp_toutes_equipes(mes_equipes):
 
 
 def renommer_equipe(mes_equipes):
-
     list_equipes(mes_equipes)
-
     if not mes_equipes:
         return
     try:
@@ -115,17 +89,13 @@ def renommer_equipe(mes_equipes):
     except ValueError:
         print("Entrez un chiffre")
         return
-
-
     for e in mes_equipes:
-
         if e.id == id_equipe:
             equipe_renommer = input("Entrez le nouveau nom de l'equipe")
 
             if equipe_renommer == "":
                 print("Impossible de renommé une quipe avec rien")
                 return
-            
             e.nom = equipe_renommer
             return
 

@@ -17,11 +17,7 @@ mes_equipes = load_data()
 mes_questions = load_data_question()
 
 def main():
-    # mes_equipes = load_data()
-    # jocker_active = False
-    #mes_questions = load_data_question()
     while True:
-        # mes_equipes = load_data()
         print("\nMenu principal :")
         print("1. Gérer les équipes")
         print("2. Afficher les équipes existantes")
@@ -41,10 +37,6 @@ def main():
             modifier_points()
         elif input_choice == "4":
             while True:
-                #question = question()
-                question.estAffichee = False # a changer plus tard 
-                question.estPariable = False # a changer plus tard 
-
                 participations = {}
                 for e in mes_equipes:
                     p = Participation()
@@ -151,8 +143,7 @@ def modifier_points():
         else:
             print("Invalid input")
                   
-                          
-        
+                           
 def ajouter_question():
     question_txt = input("entré la question: ")
     reponse_txt = input("entré la réponse: ")
@@ -167,9 +158,7 @@ def ajouter_question():
     mes_questions.append(CreerQuestion(question_txt,reponse_txt,nbr_point,difficulter))
     save_data_question(mes_questions)
 
-        
-            
-            
+
 def add_points(jocker):
     """
     Pre:mes_equipes contient des objets équipe avec un identifiant et
@@ -240,9 +229,6 @@ def afficherReponse(choix1,listeQuestion):
         else:
             print("Et maintenant ?.")
 
-#choix = afficherQuestion()
-#afficherReponse(choix)
-
 
 def new_team():
     try:
@@ -258,11 +244,8 @@ def end_game():
 
 
 def main_terminal():
-    # mes_equipes = load_data()
     jocker_active = False
-    #mes_questions = load_data_question()
     while True:
-        # mes_equipes = load_data()
         print("\nMenu principal :")
         print("1. Gérer les équipes")
         print("2. Afficher les équipes existantes")
@@ -282,14 +265,11 @@ def main_terminal():
             modifier_points()
         elif input_choice == "4":
             while True:
-                #question = question()
-                question.estAffichee = False # a changer plus tard 
-                question.estPariable = False # a changer plus tard 
-                participations = []
+                participations = {}
                 for e in mes_equipes:
                     p = Participation()
                     p.jokerActif = False # a changer plus tard
-                    participations = participations + [p]
+                    participations[e.id] = p
 
                 jocker_active =utiliser_joker(mes_equipes, question, participations)
 
