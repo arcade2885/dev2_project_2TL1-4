@@ -76,7 +76,7 @@ def gerer_equipes():
         print("4. Supprimer une équipe")
         print("5. Supprimer toute les equipes")
         print("6. Retour au menu principal")
-        choix = input("Choisissez une option (1-5) : ")
+        choix = input("Choisissez une option (1-6) : ")
 
         if choix == "1":
             new_team()
