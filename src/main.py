@@ -133,7 +133,7 @@ def modifier_points():
                         equipe.ajouterPoints(nbr_point)
             save_data(mes_equipes)
         elif choix == "2":
-            print(afficher_classement(mes_equipes))
+            list_equipes(mes_equipes)
             try:
                 choix_equipe =int(input("choix d'equipe: "))
             except ValueError:
@@ -144,7 +144,7 @@ def modifier_points():
                 print('chiffre non valide')
             for equipe in mes_equipes:
                     if equipe.id == choix_equipe:
-                        equipe.ajouterPoints(nbr_point)
+                        equipe.retirerPoints(nbr_point)
             save_data(mes_equipes)
         elif choix == "3":
             break
