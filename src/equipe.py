@@ -98,8 +98,3 @@ def renommer_equipe(mes_equipes):
                 return
             e.nom = equipe_renommer
             return
-
-
-
-
-            

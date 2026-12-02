@@ -21,7 +21,7 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
         tk.Label(fenetre, text="Menu Principal").pack(pady=10)
         options = (
             ("Gérer les équipes", menu_actions["gerer_equipes"]),
-            ("Afficher les équipes existantes", menu_actions["afficher_equipes"]),
+            ("Afficher les équipes existantes", afficher_equipes),
             ("Modifier scores", menu_actions["modifier_points"]),
             ("Question", afficher_quiz),
             ("ajouter question", menu_actions["ajouter_question"]),
@@ -29,6 +29,34 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
         )
         for texte, action in options:
             tk.Button(fenetre, text=texte, command=action).pack(pady=5)
+
+    def afficher_equipes():
+        vider_fenetre()
+        fenetre.title("Équipes")
+
+        tk.Label(
+            fenetre,
+            text="Équipes existantes",
+            font=("Arial", 14, "bold")
+        ).pack(pady=10)
+
+        if not equipes:
+            tk.Label(
+                fenetre,
+                text="Aucune équipe n'existe."
+            ).pack(pady=10)
+        else:
+            for equipe in equipes:
+                tk.Label(
+                    fenetre,
+                    text=f"ID : {equipe.id}   |   {equipe.nom}   |   {equipe.scoreTotal} points"
+                ).pack(anchor="w", padx=20)
+
+        tk.Button(
+            fenetre,
+            text="Retour au menu principal",
+            command=afficher_menu_principal
+        ).pack(pady=20)
 
     def afficher_questions():
         vider_fenetre()
