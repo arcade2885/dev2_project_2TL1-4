@@ -8,6 +8,12 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
     fenetre.title("Menu principal")
     fenetre.geometry("700x600")
     fenetre.resizable(False, False)
+    titre_font = ("Arial", 22, "bold")
+    sous_titre_font = ("Arial", 18, "bold")
+    texte_font = ("Arial", 14)
+    bouton_font = ("Arial", 14)
+
+    bouton_width = 25
 
     def vider_fenetre():
         for widget in fenetre.winfo_children():
@@ -20,7 +26,7 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
 
         tk.Label(fenetre, text="Menu Principal").pack(pady=20)
         options = (
-            ("Gérer les équipes", menu_actions["gerer_equipes"]),
+            ("Gérer les équipes", afficher_gestion_equipes),
             ("Afficher les équipes existantes", afficher_equipes),
             ("Modifier scores", menu_actions["modifier_points"]),
             ("Question", afficher_quiz),
@@ -29,6 +35,65 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
         )
         for texte, action in options:
             tk.Button(fenetre, text=texte, command=action).pack(pady=20)
+
+    def afficher_gestion_equipes():
+        vider_fenetre()
+        fenetre.title("Gestion des équipes")
+        fenetre.geometry("500x450")
+
+        tk.Label(
+            fenetre,
+            text="Gestion des équipes",
+            font=("Arial", 20, "bold")
+        ).pack(pady=20)
+
+        tk.Button(
+            fenetre,
+            text="Créer une équipe",
+            font=("Arial", 14),
+            width=25,
+            command=lambda: print("Créer une équipe")
+        ).pack(pady=8)
+
+        tk.Button(
+            fenetre,
+            text="Renommer une équipe",
+            font=("Arial", 14),
+            width=25,
+            command=lambda: print("Renommer une équipe")
+        ).pack(pady=8)
+
+        tk.Button(
+            fenetre,
+            text="Réinitialiser les scores",
+            font=("Arial", 14),
+            width=25,
+            command=lambda: print("Réinitialiser les scores")
+        ).pack(pady=8)
+
+        tk.Button(
+            fenetre,
+            text="Supprimer une équipe",
+            font=("Arial", 14),
+            width=25,
+            command=lambda: print("Supprimer une équipe")
+        ).pack(pady=8)
+
+        tk.Button(
+            fenetre,
+            text="Supprimer toutes les équipes",
+            font=("Arial", 14),
+            width=25,
+            command=lambda: print("Supprimer toutes les équipes")
+        ).pack(pady=8)
+
+        tk.Button(
+            fenetre,
+            text="Retour au menu principal",
+            font=("Arial", 14),
+            width=25,
+            command=afficher_menu_principal
+        ).pack(pady=25)
 
     def afficher_equipes():
         vider_fenetre()
