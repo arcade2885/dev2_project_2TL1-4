@@ -6,7 +6,7 @@ from tkinter import ttk
 def gui(equipes, question, participations, mes_questions, menu_actions):
     fenetre = tk.Tk()
     fenetre.title("Menu principal")
-    fenetre.geometry("500x400")
+    fenetre.geometry("700x600")
     fenetre.resizable(False, False)
 
     def vider_fenetre():
@@ -16,9 +16,9 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
     def afficher_menu_principal():
         vider_fenetre()
         fenetre.title("Menu principal")
-        fenetre.geometry("500x400")
+        fenetre.geometry("700x600")
 
-        tk.Label(fenetre, text="Menu Principal").pack(pady=10)
+        tk.Label(fenetre, text="Menu Principal").pack(pady=20)
         options = (
             ("Gérer les équipes", menu_actions["gerer_equipes"]),
             ("Afficher les équipes existantes", afficher_equipes),
@@ -28,7 +28,7 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
             ("Quitter le jeu", quitter),
         )
         for texte, action in options:
-            tk.Button(fenetre, text=texte, command=action).pack(pady=5)
+            tk.Button(fenetre, text=texte, command=action).pack(pady=20)
 
     def afficher_equipes():
         vider_fenetre()
@@ -37,63 +37,68 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
         tk.Label(
             fenetre,
             text="Équipes existantes",
-            font=("Arial", 14, "bold")
-        ).pack(pady=10)
+            font=("Arial", 20, "bold")
+        ).pack(pady=20)
 
         if not equipes:
             tk.Label(
                 fenetre,
-                text="Aucune équipe n'existe."
-            ).pack(pady=10)
+                text="Aucune équipe n'existe.",
+                font=("Arial", 16)
+            ).pack(pady=20)
         else:
             for equipe in equipes:
                 tk.Label(
                     fenetre,
-                    text=f"ID : {equipe.id}   |   {equipe.nom}   |   {equipe.scoreTotal} points"
-                ).pack(anchor="w", padx=20)
+                    text=f"ID : {equipe.id}    |    {equipe.nom}    |    {equipe.scoreTotal} points",
+                    font=("Arial", 16),
+                    justify="center"
+                ).pack(pady=8)
 
         tk.Button(
             fenetre,
             text="Retour au menu principal",
+            font=("Arial", 14),
+            width=25,
             command=afficher_menu_principal
-        ).pack(pady=20)
+        ).pack(side="bottom",pady=20)
 
     def afficher_questions():
         vider_fenetre()
         fenetre.title("Questions")
-        tk.Label(fenetre, text="Choisissez une question").pack(pady=10)
+        tk.Label(fenetre, text="Choisissez une question").pack(pady=20)
 
         liste = [q.question for q in mes_questions]
         choix = ttk.Combobox(fenetre, values=liste, state="readonly", width=80)
         choix.current(0)
-        choix.pack(pady=10)
+        choix.pack(pady=20)
 
         tk.Button(
             fenetre,
             text="Confirmer",
             command=lambda: afficher_question(choix.current()),
-        ).pack(pady=10)
+        ).pack(pady=20)
         tk.Button(
             fenetre,
             text="Retour au menu principal",
             command=afficher_menu_principal,
-        ).pack(pady=5)
+        ).pack(pady=15)
 
     def afficher_question(index):
         vider_fenetre()
         fenetre.title("Question")
 
-        tk.Label(fenetre, text=mes_questions[index].question).pack(pady=10)
+        tk.Label(fenetre, text=mes_questions[index].question).pack(pady=20)
         tk.Button(
             fenetre,
             text="Afficher la réponse",
             command=lambda: afficher_reponse(index),
-        ).pack(pady=5)
+        ).pack(pady=15)
         tk.Button(
             fenetre,
             text="Retour",
             command=afficher_questions,
-        ).pack(pady=5)
+        ).pack(pady=15)
 
     def afficher_reponse(index):
         vider_fenetre()
@@ -107,7 +112,7 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
             fenetre,
             text="Retour au menu principal",
             command=afficher_menu_principal,
-        ).pack(pady=5)
+        ).pack(pady=15)
 
     def afficher_quiz():
         vider_fenetre()
@@ -165,7 +170,7 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
             fenetre,
             text="Retour au menu principal",
             command=afficher_menu_principal,
-        ).pack(pady=5)
+        ).pack(pady=15)
 
     def quitter():
         menu_actions["quitter"]()
