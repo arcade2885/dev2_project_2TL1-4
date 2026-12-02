@@ -5,6 +5,7 @@ from tkinter import ttk
 
 def gui(equipes, question, participations, mes_questions, menu_actions):
     fenetre = tk.Tk()
+    fenetre.configure(bg="#f0f0f0")
     fenetre.title("Menu principal")
     fenetre.geometry("700x600")
     fenetre.resizable(False, False)
@@ -24,7 +25,9 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
         fenetre.title("Menu principal")
         fenetre.geometry("700x600")
 
-        tk.Label(fenetre, text="Menu Principal").pack(pady=20)
+        tk.Label(
+            fenetre,text="Menu Principal",font=titre_font,bg="#f0f0f0"
+        ).pack(pady=30)
         options = (
             ("Gérer les équipes", afficher_gestion_equipes),
             ("Afficher les équipes existantes", afficher_equipes),
@@ -34,7 +37,9 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
             ("Quitter le jeu", quitter),
         )
         for texte, action in options:
-            tk.Button(fenetre, text=texte, command=action).pack(pady=20)
+            tk.Button(
+                fenetre,text=texte,font=bouton_font,width=bouton_width,command=action
+            ).pack(pady=10)
 
     def afficher_gestion_equipes():
         vider_fenetre()
@@ -44,13 +49,13 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
         tk.Label(
             fenetre,
             text="Gestion des équipes",
-            font=("Arial", 20, "bold")
+            font=titre_font
         ).pack(pady=20)
 
         tk.Button(
             fenetre,
             text="Créer une équipe",
-            font=("Arial", 14),
+            font=bouton_font,
             width=25,
             command=lambda: print("Créer une équipe")
         ).pack(pady=8)
@@ -58,7 +63,7 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
         tk.Button(
             fenetre,
             text="Renommer une équipe",
-            font=("Arial", 14),
+            font=bouton_font,
             width=25,
             command=lambda: print("Renommer une équipe")
         ).pack(pady=8)
@@ -66,7 +71,7 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
         tk.Button(
             fenetre,
             text="Réinitialiser les scores",
-            font=("Arial", 14),
+            font=bouton_font,
             width=25,
             command=lambda: print("Réinitialiser les scores")
         ).pack(pady=8)
@@ -74,7 +79,7 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
         tk.Button(
             fenetre,
             text="Supprimer une équipe",
-            font=("Arial", 14),
+            font=bouton_font,
             width=25,
             command=lambda: print("Supprimer une équipe")
         ).pack(pady=8)
@@ -82,7 +87,7 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
         tk.Button(
             fenetre,
             text="Supprimer toutes les équipes",
-            font=("Arial", 14),
+            font=bouton_font,
             width=25,
             command=lambda: print("Supprimer toutes les équipes")
         ).pack(pady=8)
@@ -90,7 +95,7 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
         tk.Button(
             fenetre,
             text="Retour au menu principal",
-            font=("Arial", 14),
+            font=bouton_font,
             width=25,
             command=afficher_menu_principal
         ).pack(pady=25)
@@ -102,28 +107,28 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
         tk.Label(
             fenetre,
             text="Équipes existantes",
-            font=("Arial", 20, "bold")
+            font=titre_font
         ).pack(pady=20)
 
         if not equipes:
             tk.Label(
                 fenetre,
                 text="Aucune équipe n'existe.",
-                font=("Arial", 16)
+                font=texte_font
             ).pack(pady=20)
         else:
             for equipe in equipes:
                 tk.Label(
                     fenetre,
                     text=f"ID : {equipe.id}    |    {equipe.nom}    |    {equipe.scoreTotal} points",
-                    font=("Arial", 16),
+                    font=texte_font,
                     justify="center"
                 ).pack(pady=8)
 
         tk.Button(
             fenetre,
             text="Retour au menu principal",
-            font=("Arial", 14),
+            font=bouton_font,
             width=25,
             command=afficher_menu_principal
         ).pack(side="bottom",pady=20)
@@ -131,7 +136,9 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
     def afficher_questions():
         vider_fenetre()
         fenetre.title("Questions")
-        tk.Label(fenetre, text="Choisissez une question").pack(pady=20)
+        tk.Label(
+            fenetre,text="Choisissez une question",font=sous_titre_font
+        ).pack(pady=30)
 
         liste = [q.question for q in mes_questions]
         choix = ttk.Combobox(fenetre, values=liste, state="readonly", width=80)
@@ -141,11 +148,15 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
         tk.Button(
             fenetre,
             text="Confirmer",
+            font=bouton_font,
+            width=bouton_width,
             command=lambda: afficher_question(choix.current()),
-        ).pack(pady=20)
+        ).pack(pady=15)
         tk.Button(
             fenetre,
             text="Retour au menu principal",
+            font=bouton_font,
+            width=bouton_width,
             command=afficher_menu_principal,
         ).pack(pady=15)
 
