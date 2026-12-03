@@ -3,7 +3,7 @@ import json
 import tempfile
 from pathlib import Path
 
-from storage import load_data_question
+from src.storage import load_data_question
 
 
 class TestLoadDataQuestion(unittest.TestCase):

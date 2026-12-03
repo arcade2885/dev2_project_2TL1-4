@@ -3,8 +3,8 @@ import tempfile
 import json
 from pathlib import Path
 
-from storage import save_data_question
-from question import question
+from src.storage import save_data_question
+from src.question import question
 
 
 class TestSaveDataQuestion(unittest.TestCase):

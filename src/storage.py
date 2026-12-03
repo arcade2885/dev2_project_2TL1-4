@@ -1,8 +1,13 @@
 import json
 import itertools
 from pathlib import Path
-from equipe import Equipe
-from question import CreerQuestion, question
+
+if __package__:
+    from .equipe import Equipe
+    from .question import question
+else:
+    from equipe import Equipe
+    from question import question
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 DATA_FILE_EQUIPE = DATA_DIR / "equipe.json"
