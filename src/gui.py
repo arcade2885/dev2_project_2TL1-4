@@ -255,8 +255,26 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
         fenetre.title("Ajouter une question")
         fenetre.geometry("700x600")
 
-        tk.Label(text="ajouter question")
+        tk.Label(fenetre, text="Ajouter une question").pack()
+        tk.Label(fenetre, text="Question :").pack()
+        Boite_question = tk.Entry(fenetre)
+        Boite_question.pack()
+        tk.Label(fenetre, text="Réponse : ").pack()
+        Boite_reponse = tk.Entry(fenetre)
+        Boite_reponse.pack()
+        tk.Label(fenetre, text="Difficulté :").pack()
 
+        choix_difi = ttk.Combobox(
+            fenetre,
+            values=["Dificulté inconnue", "facile", "moyen", "difficile"],
+            state="readonly",
+            
+        )
+        choix_difi.current(0)
+        choix_difi.pack()
+
+        tk.Button(fenetre, text="Ajouter").pack()
+        tk.Button(fenetre, text="Retour a l'acceuil", command=afficher_menu_principal).pack()
 
     def quitter():
         menu_actions["quitter"]()
