@@ -2,6 +2,8 @@ import tkinter as tk
 from joker import activer_joker
 from classement import afficher_classement
 from tkinter import ttk
+from question import CreerQuestion
+from storage import save_data_question
 
 def gui(equipes, question, participations, mes_questions, menu_actions):
     fenetre = tk.Tk()
@@ -33,7 +35,7 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
             ("Afficher les équipes existantes", afficher_equipes),
             ("Modifier scores", menu_actions["modifier_points"]),
             ("Question", afficher_quiz),
-            ("ajouter question", menu_actions["ajouter_question"]),
+            ("ajouter question", afficher_ajout_question),
             ("Quitter le jeu", quitter),
         )
         for texte, action in options:
@@ -247,6 +249,14 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
             text="Retour au menu principal",
             command=afficher_menu_principal,
         ).pack(pady=15)
+
+    def afficher_ajout_question():
+        vider_fenetre()
+        fenetre.title("Ajouter une question")
+        fenetre.geometry("700x600")
+
+        tk.Label(text="ajouter question")
+
 
     def quitter():
         menu_actions["quitter"]()
