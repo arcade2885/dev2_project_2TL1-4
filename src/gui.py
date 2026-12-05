@@ -246,7 +246,7 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
         
         tk.Button(fenetre, text="Ajouter", command=ajouter_equipe).pack()
         tk.Button(fenetre, text="Retour a l'acceuil", command=afficher_menu_principal).pack()
-        
+
     def afficher_equipes():
         vider_fenetre()
         fenetre.title("Équipes")
@@ -257,6 +257,32 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
             font=titre_font
         ).pack(pady=20)
 
+        style = ttk.Style()
+
+        style.theme_use("clam")  # permet de modifier les couleurs
+
+        style.configure(
+            "Treeview",
+            background="#f5f5f5",
+            foreground="black",
+            fieldbackground="#f5f5f5",
+            rowheight=32,
+            font=("Arial", 13)
+        )
+
+        style.configure(
+            "Treeview.Heading",
+            background="#4f81bd",
+            foreground="white",
+            font=("Arial", 14, "bold")
+        )
+
+        style.map(
+            "Treeview",
+            background=[("selected", "#87ceeb")],
+            foreground=[("selected", "black")]
+        )
+
         if not equipes:
             tk.Label(
                 fenetre,
@@ -264,13 +290,29 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
                 font=texte_font
             ).pack(pady=20)
         else:
+            tableau = ttk.Treeview(
+                fenetre,
+                columns=("id", "nom", "score"),
+                show="headings",
+                height=10
+            )
+
+            tableau.heading("id", text="ID")
+            tableau.heading("nom", text="Nom")
+            tableau.heading("score", text="Score")
+
+            tableau.column("id", width=80, anchor="center")
+            tableau.column("nom", width=300, anchor="center")
+            tableau.column("score", width=120, anchor="center")
+
             for equipe in equipes:
-                tk.Label(
-                    fenetre,
-                    text=f"ID : {equipe.id}    |    {equipe.nom}    |    {equipe.scoreTotal} points",
-                    font=texte_font,
-                    justify="center"
-                ).pack(pady=8)
+                tableau.insert(
+                    "",
+                    "end",
+                    values=(equipe.id, equipe.nom, equipe.scoreTotal)
+                )
+
+            tableau.pack(pady=10)
 
         tk.Button(
             fenetre,
@@ -278,7 +320,7 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
             font=bouton_font,
             width=25,
             command=afficher_menu_principal
-        ).pack(side="bottom",pady=20)
+        ).pack(pady=20)
 
     def afficher_questions():
         vider_fenetre()
