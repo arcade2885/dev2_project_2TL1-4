@@ -3,7 +3,7 @@ from joker import activer_joker
 from classement import afficher_classement
 from tkinter import ttk
 from question import CreerQuestion
-from storage import save_data_question
+from storage import save_data_equipe, save_data_question
 
 def gui(equipes, question, participations, mes_questions, menu_actions):
     fenetre = tk.Tk()
@@ -33,7 +33,7 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
         options = (
             ("Gérer les équipes", afficher_gestion_equipes),
             ("Afficher les équipes existantes", afficher_equipes),
-            ("Modifier scores", menu_actions["modifier_points"]),
+            ("Modifier scores", afficher_modification_scores),
             ("Question", afficher_quiz),
             ("ajouter question", afficher_ajout_question),
             ("Quitter le jeu", quitter),
@@ -42,6 +42,109 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
             tk.Button(
                 fenetre,text=texte,font=bouton_font,width=bouton_width,command=action
             ).pack(pady=10)
+
+    def afficher_modification_scores():
+        vider_fenetre()
+        fenetre.title("Modifier les scores")
+        fenetre.geometry("600x450")
+
+        tk.Label(
+            fenetre,
+            text="Modifier les scores",
+            font=titre_font,
+            bg="#f0f0f0",
+        ).pack(pady=25)
+
+        if not equipes:
+            tk.Label(
+                fenetre,
+                text="Aucune équipe n'existe.",
+                font=texte_font,
+                bg="#f0f0f0",
+            ).pack(pady=20)
+            tk.Button(
+                fenetre,
+                text="Retour au menu principal",
+                font=bouton_font,
+                width=bouton_width,
+                command=afficher_menu_principal,
+            ).pack(pady=20)
+            return
+
+        choix_equipe = ttk.Combobox(
+            fenetre,
+            values=[
+                f"{equipe.id} - {equipe.nom} ({equipe.scoreTotal} points)"
+                for equipe in equipes
+            ],
+            state="readonly",
+            width=50,
+        )
+        choix_equipe.current(0)
+        choix_equipe.pack(pady=10)
+
+        tk.Label(
+            fenetre,
+            text="Nombre de points :",
+            font=texte_font,
+            bg="#f0f0f0",
+        ).pack(pady=(15, 5))
+        entree_points = tk.Entry(fenetre, font=texte_font)
+        entree_points.pack()
+        message = tk.Label(fenetre, text="", font=texte_font, bg="#f0f0f0")
+        message.pack(pady=10)
+
+        def modifier_points(ajouter):
+            try:
+                points = int(entree_points.get())
+            except ValueError:
+                message.config(text="Entrez un nombre entier de points.")
+                return
+
+            if points <= 0:
+                message.config(text="Le nombre de points doit être supérieur à 0.")
+                return
+
+            equipe = equipes[choix_equipe.current()]
+            if ajouter:
+                equipe.ajouterPoints(points)
+            else:
+                equipe.retirerPoints(points)
+
+            try:
+                save_data_equipe(equipes)
+            except OSError as erreur:
+                message.config(
+                    text=f"Score modifié en mémoire, mais sauvegarde impossible : {erreur}"
+                )
+            else:
+                choix_equipe["values"] = [
+                    f"{e.id} - {e.nom} ({e.scoreTotal} points)" for e in equipes
+                ]
+                choix_equipe.current(equipes.index(equipe))
+                message.config(text=f"Score de {equipe.nom} mis à jour.")
+
+        tk.Button(
+            fenetre,
+            text="Ajouter points",
+            font=bouton_font,
+            width=bouton_width,
+            command=lambda: modifier_points(True),
+        ).pack(pady=5)
+        tk.Button(
+            fenetre,
+            text="Retirer points",
+            font=bouton_font,
+            width=bouton_width,
+            command=lambda: modifier_points(False),
+        ).pack(pady=5)
+        tk.Button(
+            fenetre,
+            text="Retour au menu principal",
+            font=bouton_font,
+            width=bouton_width,
+            command=afficher_menu_principal,
+        ).pack(pady=15)
 
     def afficher_gestion_equipes():
         vider_fenetre()
