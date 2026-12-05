@@ -16,7 +16,6 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
     sous_titre_font = ("Arial", 18, "bold")
     texte_font = ("Arial", 14)
     bouton_font = ("Arial", 14)
-
     bouton_width = 25
 
     def vider_fenetre():
@@ -208,7 +207,6 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
             command=afficher_menu_principal
         ).pack(pady=25)
         
-        
     def creer_equipe():
         vider_fenetre()
         fenetre.title("Créer une équipe")
@@ -247,7 +245,6 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
         tk.Button(fenetre, text="Ajouter", command=ajouter_equipe).pack()
         tk.Button(fenetre, text="Retour a l'acceuil", command=afficher_menu_principal).pack()
         
-
     def afficher_equipes():
         vider_fenetre()
         fenetre.title("Équipes")
@@ -343,19 +340,34 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
         fenetre.title("Soiré Quiz")
         fenetre.geometry("700x400")
 
-        texte_equipes = "\n".join(f"{e.id} {e.nom}" for e in equipes)
-        tk.Label(fenetre, text="Equipe : " + texte_equipes).pack()
-        tk.Label(
-            fenetre,
-            text=(
-                "Entrez le numéro de l'équipe qui souhaite utiliser son joker :\n"
-                "(Si aucune équipe ne souhaite utiliser son joker, appuyez sur "
-                "Continuer sans entrer de numéro.)"
-            ),
-        ).pack()
+        if not equipes:
+            tk.Label(
+                fenetre,
+                text="Aucune équipe n'existe.",
+                font=texte_font,
+                bg="#f0f0f0",
+            ).pack(pady=20)
+            tk.Button(
+                fenetre,
+                text="Retour au menu principal",
+                font=bouton_font,
+                width=bouton_width,
+                command=afficher_menu_principal,
+            ).pack(pady=20)
+            return
 
-        boite = tk.Entry(fenetre)
-        boite.pack()
+        choix_equipe = ttk.Combobox(
+            fenetre,
+            values=[
+                f"{equipe.id} - {equipe.nom} ({equipe.scoreTotal} points)"
+                for equipe in equipes
+            ],
+            state="readonly",
+            width=50,
+        )
+        choix_equipe.current(0)
+        choix_equipe.pack(pady=10)
+
         message = tk.Label(fenetre, text="")
         message.pack()
         classement = tk.Label(fenetre, text=afficher_classement(equipes))
@@ -363,22 +375,18 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
 
         def bouton_joker():
             try:
-                num = int(boite.get())
+                num = int(choix_equipe.current())
             except ValueError:
                 message.config(text="Numéro pas valide!!")
+                print(choix_equipe.current())
                 return
-
-            for equipe in equipes:
-                if equipe.id == num:
-                    message.config(
-                        text=activer_joker(
-                            equipe, question, participations[equipe.id]
-                        )
-                    )
-                    classement.config(text=afficher_classement(equipes))
-                    return
-
-            message.config(text="Numéro pas valide!!")
+            if equipes[num].jokerUtilise:
+                message.config(text="Le joker a déjà été utilisé pour cette équipe.")
+                return
+            equipes[num].utiliserJoker()
+            tk.Label(
+                fenetre, text=f"Le joker a été activé pour l'équipe {equipes[num].nom}."
+            ).pack()
 
         tk.Button(
             fenetre,
@@ -443,7 +451,6 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
         
         tk.Button(fenetre, text="Ajouter", command=ajouter_question).pack()
         tk.Button(fenetre, text="Retour a l'acceuil", command=afficher_menu_principal).pack()
-                
                 
     def quitter():
         menu_actions["quitter"]()
