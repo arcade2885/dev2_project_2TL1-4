@@ -375,10 +375,33 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
         )
         choix_difi.current(0)
         choix_difi.pack()
+        def ajouter_question():
+            question_text = Boite_question.get()
+            reponse_text = Boite_reponse.get()
+            difficulte = choix_difi.get()
+            if difficulte == "Dificulté inconnue":
+                difficulte = ""
+            if not question_text or not reponse_text:
+                tk.Label(fenetre, text="Veuillez remplir tous les champs.").pack()
+                return
 
-        tk.Button(fenetre, text="Ajouter").pack()
+            nouvelle_question = CreerQuestion(question_text, reponse_text, difficulte)
+            mes_questions.append(nouvelle_question)
+
+            try:
+                save_data_question(mes_questions)
+            except OSError as erreur:
+                tk.Label(
+                    fenetre,
+                    text=f"Question ajoutée en mémoire, mais sauvegarde impossible : {erreur}",
+                ).pack()
+            else:
+                tk.Label(fenetre, text="Question ajoutée avec succès !").pack()
+        
+        tk.Button(fenetre, text="Ajouter", command=ajouter_question).pack()
         tk.Button(fenetre, text="Retour a l'acceuil", command=afficher_menu_principal).pack()
-
+                
+                
     def quitter():
         menu_actions["quitter"]()
         fenetre.destroy()
