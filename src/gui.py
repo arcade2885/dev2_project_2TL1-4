@@ -377,11 +377,11 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
                 choix_equipe.current(equipes.index(equipe))
                 message.config(text=f"Score de {equipe.nom} mis à jour.")
         points = 2**nb_jocker_actif
-        if mes_questions[index].difficulte == "facile":
+        if mes_questions[index].difficulte == "Facile":
             points = points*1
-        elif mes_questions[index].difficulte == "moyen":
+        elif mes_questions[index].difficulte == "Moyenne":
             points = points*2
-        elif mes_questions[index].difficulte == "difficile":
+        elif mes_questions[index].difficulte == "Difficile":
             points = points*3
         tk.Button(
             fenetre,
@@ -393,7 +393,11 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
         message.pack()
 
         
-        
+        tk.Button(
+            fenetre,
+            text="prochaine manche",
+            command=afficher_quiz,
+        ).pack(pady=15)
         tk.Button(
             fenetre,
             text="Retour au menu principal",
@@ -489,7 +493,7 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
 
         choix_difi = ttk.Combobox(
             fenetre,
-            values=["Dificulté inconnue", "facile", "moyen", "difficile"],
+            values=["Dificulté inconnue", "Facile", "Moyenne", "Difficile"],
             state="readonly",
             
         )
