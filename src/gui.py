@@ -7,6 +7,7 @@ from equipe import CreerEquipe, SameNameError
 from storage import save_data_equipe, save_data_question, load_data_question, load_data_equipe
 
 def gui(equipes, question, participations, mes_questions, menu_actions):
+    nb_jocker_actif = 0
     fenetre = tk.Tk()
     fenetre.configure(bg="#f0f0f0")
     fenetre.title("Menu principal")
@@ -17,7 +18,8 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
     texte_font = ("Arial", 14)
     bouton_font = ("Arial", 14)
     bouton_width = 25
-
+    
+    
     def vider_fenetre():
         for widget in fenetre.winfo_children():
             widget.destroy()
@@ -374,11 +376,7 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
                 ]
                 choix_equipe.current(equipes.index(equipe))
                 message.config(text=f"Score de {equipe.nom} mis à jour.")
-        nb_jocker_actif = 0
-        for equipe in equipes:
-            if equipe.jokerUtilise:
-                nb_jocker_actif += 1
-        points = 1 +1*2*nb_jocker_actif
+        points = 2**nb_jocker_actif
         if mes_questions[index].difficulte == "facile":
             points = points*1
         elif mes_questions[index].difficulte == "moyen":
@@ -403,6 +401,8 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
         ).pack(pady=15)
 
     def afficher_quiz():
+        nonlocal nb_jocker_actif
+        nb_jocker_actif = 0
         vider_fenetre()
         fenetre.title("Soiré Quiz")
         fenetre.geometry("700x400")
@@ -441,6 +441,7 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
         classement.pack()
 
         def bouton_joker():
+            nonlocal nb_jocker_actif
             try:
                 num = int(choix_equipe.current())
             except ValueError:
@@ -451,6 +452,7 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
                 message.config(text="Le joker a déjà été utilisé pour cette équipe.")
                 return
             equipes[num].utiliserJoker()
+            nb_jocker_actif += 1
             tk.Label(
                 fenetre, text=f"Le joker a été activé pour l'équipe {equipes[num].nom}."
             ).pack()
