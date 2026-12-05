@@ -182,7 +182,7 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
             text="Réinitialiser les scores",#il faut aussi reinitialiser l'état du joker pour chaque équipe (le joker est réinitialisé à False pour chaque équipe)
             font=bouton_font,
             width=25,
-            command=lambda: print("Réinitialiser les scores")
+            command=afficher_reset_scores
         ).pack(pady=8)
 
         tk.Button(
@@ -246,6 +246,62 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
         
         tk.Button(fenetre, text="Ajouter", command=ajouter_equipe).pack()
         tk.Button(fenetre, text="Retour a l'acceuil", command=afficher_menu_principal).pack()
+
+    def afficher_reset_scores():
+        vider_fenetre()
+        fenetre.title("Réinitialiser les scores")
+
+        tk.Label(
+            fenetre,
+            text="Réinitialiser les scores",
+            font=titre_font
+        ).pack(pady=20)
+
+        tk.Label(
+            fenetre,
+            text="Êtes-vous sûr de vouloir remettre\nles scores de toutes les équipes à 0 ?",
+            font=texte_font
+        ).pack(pady=20)
+
+        def confirmer():
+            for equipe in equipes:
+                equipe.scoreTotal = 0
+
+            save_data_equipe(equipes)
+
+            vider_fenetre()
+            fenetre.title("Scores réinitialisés")
+
+            tk.Label(
+                fenetre,
+                text="Scores réinitialisés !",
+                font=titre_font
+            ).pack(pady=50)
+
+            tk.Button(
+                fenetre,
+                text="Continuer",
+                font=bouton_font,
+                width=20,
+                command=afficher_menu_principal
+            ).pack(pady=20)
+
+        tk.Button(
+            fenetre,
+            text="Oui",
+            font=bouton_font,
+            width=20,
+            command=confirmer
+        ).pack(pady=10)
+
+        tk.Button(
+            fenetre,
+            text="Non",
+            font=bouton_font,
+            width=20,
+            command=afficher_gestion_equipes
+        ).pack(pady=10)
+
 
     def afficher_equipes():
         vider_fenetre()
