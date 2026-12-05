@@ -1,1 +1,144 @@
-{"questions": [{"id": 0, "question": "Quel est la capitale du Congo ?", "reponse": "Brazzaville", "points": 1, "difficulte": "Facile"}, {"id": 0, "question": "Quel est la capitale de Chine ?", "reponse": "P\u00e9kin", "points": 1, "difficulte": "Facile"}, {"id": 0, "question": "Quel est la capitale de la Colombie ?", "reponse": "Bogota", "points": 2, "difficulte": "Moyenne"}]}
+{
+    "questions": [
+        {
+            "id": 0,
+            "question": "Quel est la capitale du Congo ?",
+            "reponse": "Brazzaville",
+            "points": 1,
+            "difficulte": "Facile"
+        },
+        {
+            "id": 1,
+            "question": "Quel est la capitale de Chine ?",
+            "reponse": "P\u00e9kin",
+            "points": 1,
+            "difficulte": "Facile"
+        },
+        {
+            "id": 2,
+            "question": "Quel est la capitale de la Colombie ?",
+            "reponse": "Bogota",
+            "points": 2,
+            "difficulte": "Moyenne"
+        },
+        {
+            "id": 3,
+            "question": "Quelle est la capitale de la France ?",
+            "reponse": "Paris",
+            "points": 1,
+            "difficulte": "Facile"
+        },
+        {
+            "id": 4,
+            "question": "Quelle est la capitale de l'Italie ?",
+            "reponse": "Rome",
+            "points": 1,
+            "difficulte": "Facile"
+        },
+        {
+            "id": 5,
+            "question": "Quelle est la capitale de l'Allemagne ?",
+            "reponse": "Berlin",
+            "points": 1,
+            "difficulte": "Facile"
+        },
+        {
+            "id": 6,
+            "question": "Quelle est la capitale de l'Espagne ?",
+            "reponse": "Madrid",
+            "points": 1,
+            "difficulte": "Facile"
+        },
+        {
+            "id": 7,
+            "question": "Quelle est la capitale du Portugal ?",
+            "reponse": "Lisbonne",
+            "points": 1,
+            "difficulte": "Facile"
+        },
+        {
+            "id": 8,
+            "question": "Quelle est la capitale du Japon ?",
+            "reponse": "Tokyo",
+            "points": 1,
+            "difficulte": "Facile"
+        },
+        {
+            "id": 9,
+            "question": "Quelle est la capitale du Canada ?",
+            "reponse": "Ottawa",
+            "points": 2,
+            "difficulte": "Moyenne"
+        },
+        {
+            "id": 10,
+            "question": "Quelle est la capitale de l'Australie ?",
+            "reponse": "Canberra",
+            "points": 2,
+            "difficulte": "Moyenne"
+        },
+        {
+            "id": 11,
+            "question": "Quelle est la capitale du Brésil ?",
+            "reponse": "Brasilia",
+            "points": 2,
+            "difficulte": "Moyenne"
+        },
+        {
+            "id": 12,
+            "question": "Quelle est la capitale de l'Argentine ?",
+            "reponse": "Buenos Aires",
+            "points": 2,
+            "difficulte": "Moyenne"
+        },
+        {
+            "id": 13,
+            "question": "Quelle est la capitale de l'Égypte ?",
+            "reponse": "Le Caire",
+            "points": 2,
+            "difficulte": "Moyenne"
+        },
+        {
+            "id": 14,
+            "question": "Quelle est la capitale du Maroc ?",
+            "reponse": "Rabat",
+            "points": 2,
+            "difficulte": "Moyenne"
+        },
+        {
+            "id": 15,
+            "question": "Quelle est la capitale de la Turquie ?",
+            "reponse": "Ankara",
+            "points": 3,
+            "difficulte": "Difficile"
+        },
+        {
+            "id": 16,
+            "question": "Quelle est la capitale de la Grèce ?",
+            "reponse": "Athènes",
+            "points": 3,
+            "difficulte": "Difficile"
+        },
+        {
+            "id": 17,
+            "question": "Quelle est la capitale de la Suisse ?",
+            "reponse": "Berne",
+            "points": 3,
+            "difficulte": "Difficile"
+        },
+        {
+            "id": 18,
+            "question": "Quelle est la capitale de l'Inde ?",
+            "reponse": "New Delhi",
+            "points": 3,
+            "difficulte": "Difficile"
+        },
+        {
+            "id": 19,
+            "question": "Quelle est la capitale de la Nouvelle-Zélande ?",
+            "reponse": "Wellington",
+            "points": 3,
+            "difficulte": "Difficile"
+        }
+    ]
+}
