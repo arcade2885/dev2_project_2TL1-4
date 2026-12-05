@@ -5,7 +5,6 @@ from joker import utiliser_joker
 from classement import afficher_classement
 from question import question,CreerQuestion
 
-
 class Participation:
     pass
 def load_data():
@@ -32,8 +31,8 @@ def main():
 
     actualiser_participations()
     menu_actions = {
-        "gerer_equipes": gerer_equipes_depuis_menu,
-        "afficher_equipes": lambda: list_equipes(mes_equipes),
+        "gérer_équipes": gerer_equipes_depuis_menu,
+        "afficher_équipes": lambda: list_equipes(mes_equipes),
         "modifier_points": modifier_points,
         "ajouter_question": ajouter_question,
         "quitter": end_game,
@@ -44,10 +43,10 @@ def gerer_equipes():
     while True:
         print("\nGestion des équipes :")
         print("1. Créer une équipe")
-        print("2. Rennomer une equipe")
+        print("2. Renommer une équipe")
         print("3. Réinitialiser les scores")
         print("4. Supprimer une équipe")
-        print("5. Supprimer toute les equipes")
+        print("5. Supprimer toute les équipes")
         print("6. Retour au menu principal")
         choix = input("Choisissez une option (1-6) : ")
 
@@ -108,7 +107,7 @@ def modifier_points():
         elif choix == "2":
             list_equipes(mes_equipes)
             try:
-                choix_equipe =int(input("Choix d'equipe: "))
+                choix_equipe =int(input("Choix d'équipe: "))
             except ValueError:
                 print('Id non valide')
             try:
@@ -132,10 +131,10 @@ def ajouter_question():
         nbr_point = int(input('nombre de points: '))
     except ValueError:
         print("pas un nombre")
-    add_diff = input('ajouter difficulter oui/non: ')
+    add_diff = input('ajouter difficulté oui/non: ')
     difficulter =""
     if add_diff == "oui":
-        difficulter = input('difficulter')
+        difficulter = input('difficulté')
     mes_questions.append(CreerQuestion(question_txt,reponse_txt,nbr_point,difficulter))
     save_data_question(mes_questions)
 
@@ -143,10 +142,10 @@ def ajouter_question():
 def add_points(jocker):
     """
     Pre:mes_equipes contient des objets équipe avec un identifiant et
-    une méthode ajouterPoints(). Pour garantir l'ajout de points,l'utilisateur saisit un identifiant numérique correspondant à une équipe 
+    une méthode ajouterPoints(). Pour garantir l'ajout de points, l'utilisateur saisit un identifiant numérique correspondant à une équipe
     Post: Si l'identifiant correspond à une équipe, son score augmente de 1 point,
     ou de 2 points si jocker est vrai, puis les équipes sont sauvegardées. Si aucun identifiant ne correspond, aucun score n'est modifié.
-    .
+
     """
     for i in range(len(mes_equipes)):
         print(f"Équipe {mes_equipes[i].nom} ID: {mes_equipes[i].id}")
@@ -193,8 +192,8 @@ def afficherQuestion(listeQuestion):
 
 def afficherReponse(choix1,listeQuestion):
     """
-    Pre: choix1 est une valeur correct et listeReponse contient autant de réponse que ListeQuestion de question
-    Post: si oui est sélèctionner monter la réponse et si quitter l'est arreter la fonction
+    Pre: choix1 est une valeur correcte et listeRéponse contient autant de réponse que ListeQuestion de question
+    Post: si oui est sélectionné monter la réponse et si quitter l'est arrêter la fonction
     """
     choix2=""
 
@@ -250,7 +249,7 @@ def main_terminal():
                 participations = {}
                 for e in mes_equipes:
                     p = Participation()
-                    p.jokerActif = False # a changer plus tard
+                    p.jokerActif = False # à changer plus tard
                     participations[e.id] = p
 
                 jocker_active =utiliser_joker(mes_equipes, question, participations)

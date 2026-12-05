@@ -17,7 +17,7 @@ def load_data_equipe(data_equipe = DATA_FILE_EQUIPE) :
     """Charge les équipes enregistrées dans le fichier JSON.
 
     Pre : aucune ; le fichier peut ne pas encore exister. S'il existe,
-    il doit contenir un objet JSON avec une clé equipes dont la valeur est
+    il doit contenir un objet JSON avec une clé équipes dont la valeur est
     une liste de dictionnaires compatibles avec Equipe.from_dict.
     Post : renvoie une liste d'objets Equipe. Si le fichier est
     absent, illisible ou contient un JSON invalide, renvoie une liste vide.
@@ -28,7 +28,7 @@ def load_data_equipe(data_equipe = DATA_FILE_EQUIPE) :
     try:
          with open(data_equipe, "r", encoding="utf-8") as file:
             data = json.load(file)
-            equipes_data = data.get("equipes", [])
+            equipes_data = data.get("équipes", [])
             equipes = [Equipe.from_dict(eq) for eq in equipes_data]
             if equipes:
                 max_id = max(eq.id for eq in equipes)
@@ -64,11 +64,11 @@ def save_data_equipe(listEquipes: list, data_equipe =DATA_FILE_EQUIPE):
     Pre : listEquipes est une liste d'objets Equipe dont
     to_dict() renvoie des valeurs sérialisables en JSON.
     Post : le dossier de données existe et le fichier contient un
-    objet JSON avec une clé "equipes" correspondant à cette liste.
+    objet JSON avec une clé "équipes" correspondant à cette liste.
     Une erreur d'accès au fichier ou de sérialisation est propagée à l'appelant.
     """
     DATA_DIR.mkdir(parents=True,exist_ok=True)
-    data ={"equipes": [eq.to_dict() for eq in listEquipes]}
+    data ={"équipes": [eq.to_dict() for eq in listEquipes]}
     with open(data_equipe, "w", encoding="utf-8") as file:
         json.dump(data, file)
 

@@ -40,22 +40,22 @@ class question:
         return {
             "id": self.id,
             "question": self.question,
-            "reponse": self.reponse,
+            "réponse": self.reponse,
             "points": self.points,
-            "difficulte": self.difficulte
+            "difficulté": self.difficulte
         }
 
     @classmethod
     def from_dict(cls, data: dict):
         return cls(
             question=data.get("question"),
-            reponse=data.get("reponse"),
+            reponse=data.get("réponse"),
             points=data.get("points"),
-            difficulte=data.get("difficulte", "")
+            difficulte=data.get("difficulté", "")
         )
 
 
 def CreerQuestion(question_txt,reponse_txt,points,difficulte=""):
     New_question = question(question_txt,reponse_txt,points,difficulte)
-    #print(f"{New_question} a ete creer")
+    #print(f"{New_question} a ete créer")
     return New_question

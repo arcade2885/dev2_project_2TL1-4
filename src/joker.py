@@ -23,7 +23,7 @@ def utiliser_joker(equipes, question, participations):
             print(nb, e.nom)
             nb = nb + 1
 
-        choixNumeroEquipe = int(input("Choisiser l'equipe qui veut utiliser son joker : "))
+        choixNumeroEquipe = int(input("Choisissez l'équipe qui veut utiliser son joker : "))
         
         if choixNumeroEquipe < 0 or choixNumeroEquipe >= len(equipes):
             print("Numéro invalide veuillez entrer un numéro valide!")
@@ -35,6 +35,6 @@ def utiliser_joker(equipes, question, participations):
             message = activer_joker(equipe, question, participation)
             print(message)
 
-        choix = input("Une autre equipe souhaite utilisé son joker ? oui/non : ")
+        choix = input("Une autre équipe souhaite utilisé son joker ? oui/non : ")
     return state_jocker
         

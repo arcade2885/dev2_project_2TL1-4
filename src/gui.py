@@ -179,7 +179,7 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
 
         tk.Button(
             fenetre,
-            text="Réinitialiser les scores",#il faut aussi reinitialiser l'état du joker pour chaque équipe (le joker est réinitialisé à False pour chaque équipe)
+            text="Réinitialiser les scores",#il faut aussi réinitialiser l'état du joker pour chaque équipe (le joker est réinitialisé à False pour chaque équipe.)
             font=bouton_font,
             width=25,
             command=afficher_reset_scores
@@ -245,7 +245,7 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
                 tk.Label(fenetre, text="Équipe ajoutée avec succès !").pack()
         
         tk.Button(fenetre, text="Ajouter", command=ajouter_equipe).pack()
-        tk.Button(fenetre, text="Retour a l'acceuil", command=afficher_menu_principal).pack()
+        tk.Button(fenetre, text="Retour à l'accueil", command=afficher_menu_principal).pack()
 
     def afficher_reset_scores():
         vider_fenetre()
@@ -431,7 +431,7 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
         ).pack(pady=20)
         tk.Label(
                     fenetre,
-                    text="quelle equipe a répondu ?"
+                    text="quelle équipe a répondu ?"
                 ).pack(pady=20)
                      
         choix_equipe = ttk.Combobox(
@@ -591,7 +591,7 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
 
         choix_difi = ttk.Combobox(
             fenetre,
-            values=["Dificulté inconnue", "Facile", "Moyenne", "Difficile"],
+            values=["Difficulté inconnue", "Facile", "Moyenne", "Difficile"],
             state="readonly",
             
         )
@@ -601,7 +601,7 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
             question_text = Boite_question.get()
             reponse_text = Boite_reponse.get()
             difficulte = choix_difi.get()
-            if difficulte == "Dificulté inconnue":
+            if difficulte == "Difficulté inconnue":
                 difficulte = ""
             if not question_text or not reponse_text:
                 tk.Label(fenetre, text="Veuillez remplir tous les champs.").pack()
@@ -621,7 +621,7 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
                 tk.Label(fenetre, text="Question ajoutée avec succès !").pack()
         
         tk.Button(fenetre, text="Ajouter", command=ajouter_question).pack()
-        tk.Button(fenetre, text="Retour a l'acceuil", command=afficher_menu_principal).pack()
+        tk.Button(fenetre, text="Retour à l'accueil", command=afficher_menu_principal).pack()
                 
     def quitter():
         menu_actions["quitter"]()

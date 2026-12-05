@@ -40,7 +40,7 @@ def CreerEquipe(input_nom:str, mes_equipes:list):
     if input_nom in [e.nom for e in mes_equipes]:
         raise SameNameError("Le nom de l'équipe ne peut pas être le même que une équipe existante.")
     New_equipe = Equipe(input_nom)
-    print(f"{New_equipe} a ete creer")
+    print(f"{New_equipe} a été créer")
     return New_equipe
 
 def list_equipes(mes_equipes):
@@ -72,13 +72,13 @@ def supp_equipe(mes_equipes:list,Id_equipe:int)->list:
 
 
 def supp_toutes_equipes(mes_equipes):
-    confirmation = input("Etes vous sur de vouloir supprimer tout les equipe et leurs donné ? oui/non : ")
+    confirmation = input("Êtes vous sur de vouloir supprimer tout les équipes et leurs donné ? oui/non : ")
     if confirmation == "oui":
-        double_confirm = input("Toute les equipe sont entrain d'etre supprimer etes vous vraiment sur aucun retour en arriere possible")
+        double_confirm = input("Toute les équipes sont entrain d'etre supprimer êtes vous vraiment sur aucun retour en arriere possible")
         if double_confirm == "oui":
             mes_equipes.clear()
-            Equipe.id = itertools.count(1)  # reset les id aussi pour repartir de 1
-            print("Toute les equipe supprimer")
+            Equipe.id = itertools.count(1)  # reset les id aussi pour repartir de 1.
+            print("Toute les équipes supprimer")
 
 
 def renommer_equipe(mes_equipes):
@@ -92,10 +92,10 @@ def renommer_equipe(mes_equipes):
         return
     for e in mes_equipes:
         if e.id == id_equipe:
-            equipe_renommer = input("Entrez le nouveau nom de l'equipe")
+            equipe_renommer = input("Entrez le nouveau nom de l'équipe")
 
             if equipe_renommer == "":
-                print("Impossible de renommé une quipe avec rien")
+                print("Impossible de renommé une équipe avec rien")
                 return
             e.nom = equipe_renommer
             return
