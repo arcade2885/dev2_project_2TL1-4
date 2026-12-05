@@ -329,6 +329,73 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
             fenetre,
             text="Réponse : " + mes_questions[index].reponse,
         ).pack(pady=20)
+        tk.Label(
+                    fenetre,
+                    text="quelle equipe a répondu ?"
+                ).pack(pady=20)
+                     
+        choix_equipe = ttk.Combobox(
+            fenetre,
+            values=[
+                f"{equipe.id} - {equipe.nom} ({equipe.scoreTotal} points)"
+                for equipe in equipes
+            ],
+            state="readonly",
+            width=50,
+        )
+        choix_equipe.current(0)
+        choix_equipe.pack(pady=10)
+        
+        message = tk.Label(fenetre, text="")
+        message.pack()
+        def ajouter_point(nb_points:int, equipe_index:int):
+            try:
+                points = int(nb_points)
+            except ValueError:
+                message.config(text="Entrez un nombre entier de points.")
+                return
+
+            if points <= 0:
+                message.config(text="Le nombre de points doit être supérieur à 0.")
+                return
+
+            equipe = equipes[equipe_index]
+            equipe.ajouterPoints(points)
+
+            try:
+                save_data_equipe(equipes)
+            except OSError as erreur:
+                message.config(
+                    text=f"Score modifié en mémoire, mais sauvegarde impossible : {erreur}"
+                )
+            else:
+                choix_equipe["values"] = [
+                    f"{e.id} - {e.nom} ({e.scoreTotal} points)" for e in equipes
+                ]
+                choix_equipe.current(equipes.index(equipe))
+                message.config(text=f"Score de {equipe.nom} mis à jour.")
+        nb_jocker_actif = 0
+        for equipe in equipes:
+            if equipe.jokerUtilise:
+                nb_jocker_actif += 1
+        points = 1 +1*2*nb_jocker_actif
+        if mes_questions[index].difficulte == "facile":
+            points = points*1
+        elif mes_questions[index].difficulte == "moyen":
+            points = points*2
+        elif mes_questions[index].difficulte == "difficile":
+            points = points*3
+        tk.Button(
+            fenetre,
+            text=" ajouter point",
+            command=lambda: ajouter_point(points, choix_equipe.current()),
+        ).pack(pady=15)
+
+        message = tk.Label(fenetre, text="")
+        message.pack()
+
+        
+        
         tk.Button(
             fenetre,
             text="Retour au menu principal",
