@@ -36,9 +36,10 @@ class Equipe:
             jokerUtilise=data.get("jokerUtilise", False)
         )
 
-def CreerEquipe():
-    a = input("Introduit le nom de l'équipe: ")
-    New_equipe = Equipe(a)
+def CreerEquipe(input_nom:str, mes_equipes:list):
+    if input_nom in [e.nom for e in mes_equipes]:
+        raise SameNameError("Le nom de l'équipe ne peut pas être le même que une équipe existante.")
+    New_equipe = Equipe(input_nom)
     print(f"{New_equipe} a ete creer")
     return New_equipe
 

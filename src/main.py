@@ -213,7 +213,8 @@ def afficherReponse(choix1,listeQuestion):
 
 def new_team():
     try:
-        new_team = CreerEquipe()
+        input_nom = input("Entrez le nom de la nouvelle équipe : ")
+        new_team = CreerEquipe(input_nom, mes_equipes)
         mes_equipes.append(new_team)
         save_data(mes_equipes)
     except SameNameError as e:

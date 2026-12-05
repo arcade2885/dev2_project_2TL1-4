@@ -3,7 +3,8 @@ from joker import activer_joker
 from classement import afficher_classement
 from tkinter import ttk
 from question import CreerQuestion
-from storage import save_data_equipe, save_data_question
+from equipe import CreerEquipe, SameNameError
+from storage import save_data_equipe, save_data_question, load_data_question, load_data_equipe
 
 def gui(equipes, question, participations, mes_questions, menu_actions):
     fenetre = tk.Tk()
@@ -151,6 +152,8 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
         fenetre.title("Gestion des équipes")
         fenetre.geometry("500x450")
 
+
+            
         tk.Label(
             fenetre,
             text="Gestion des équipes",
@@ -162,7 +165,7 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
             text="Créer une équipe",
             font=bouton_font,
             width=25,
-            command=lambda: print("Créer une équipe")
+            command=creer_equipe
         ).pack(pady=8)
 
         tk.Button(
@@ -204,6 +207,46 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
             width=25,
             command=afficher_menu_principal
         ).pack(pady=25)
+        
+        
+    def creer_equipe():
+        vider_fenetre()
+        fenetre.title("Créer une équipe")
+        fenetre.geometry("600x450")           
+        tk.Label(
+            fenetre,
+            text="Créer une équipe",
+            font=titre_font,
+            bg="#f0f0f0",
+        ).pack(pady=25)
+        tk.Label(fenetre, text="Créer une équipe").pack()
+        tk.Label(fenetre, text="Nom de l'équipe :").pack()
+        Boite_equipe = tk.Entry(fenetre)
+        Boite_equipe.pack()
+        def ajouter_equipe():
+            input_nom = Boite_equipe.get()
+            if not input_nom:
+                tk.Label(fenetre, text="Veuillez entrer un nom d'équipe.").pack()
+                return
+            try:
+                new_team = CreerEquipe(input_nom,equipes)
+                equipes.append(new_team)
+            except SameNameError as e:
+                tk.Label(fenetre, text=str(e)).pack()
+                return
+            try:
+                save_data_equipe(equipes)
+            except OSError as erreur:
+                tk.Label(
+                    fenetre,
+                    text=f"Équipe ajoutée en mémoire, mais sauvegarde impossible : {erreur}",
+                ).pack()
+            else:
+                tk.Label(fenetre, text="Équipe ajoutée avec succès !").pack()
+        
+        tk.Button(fenetre, text="Ajouter", command=ajouter_equipe).pack()
+        tk.Button(fenetre, text="Retour a l'acceuil", command=afficher_menu_principal).pack()
+        
 
     def afficher_equipes():
         vider_fenetre()
