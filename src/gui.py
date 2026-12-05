@@ -179,7 +179,7 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
 
         tk.Button(
             fenetre,
-            text="Réinitialiser les scores",
+            text="Réinitialiser les scores",#il faut aussi reinitialiser l'état du joker pour chaque équipe (le joker est réinitialisé à False pour chaque équipe)
             font=bouton_font,
             width=25,
             command=lambda: print("Réinitialiser les scores")
