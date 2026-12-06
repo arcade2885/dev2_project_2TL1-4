@@ -28,7 +28,7 @@ def load_data_equipe(data_equipe = DATA_FILE_EQUIPE) :
     try:
          with open(data_equipe, "r", encoding="utf-8") as file:
             data = json.load(file)
-            equipes_data = data.get("équipes", [])
+            equipes_data = data.get("equipes", data.get("équipes", []))
             equipes = [Equipe.from_dict(eq) for eq in equipes_data]
             if equipes:
                 max_id = max(eq.id for eq in equipes)
@@ -68,7 +68,7 @@ def save_data_equipe(listEquipes: list, data_equipe =DATA_FILE_EQUIPE):
     Une erreur d'accès au fichier ou de sérialisation est propagée à l'appelant.
     """
     DATA_DIR.mkdir(parents=True,exist_ok=True)
-    data ={"équipes": [eq.to_dict() for eq in listEquipes]}
+    data ={"equipes": [eq.to_dict() for eq in listEquipes]}
     with open(data_equipe, "w", encoding="utf-8") as file:
         json.dump(data, file)
 
