@@ -304,6 +304,7 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
                 tk.Label(fenetre, text="Équipe ajoutée avec succès !").pack()
         
         tk.Button(fenetre, text="Ajouter", command=ajouter_equipe).pack()
+        tk.Button(fenetre, text="Retour à la gestion des équipes", command=afficher_gestion_equipes).pack()
         tk.Button(fenetre, text="Retour à l'accueil", command=afficher_menu_principal).pack()
 
     def afficher_reset_scores():
@@ -428,6 +429,8 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
             width=25,
             command=renommer
         ).pack(pady=10)
+        
+        tk.Button(fenetre, text="Retour à la gestion des équipes", command=afficher_gestion_equipes).pack()
 
         tk.Button(
             fenetre,
