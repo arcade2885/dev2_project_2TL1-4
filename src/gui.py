@@ -101,10 +101,11 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
             ("Afficher les équipes existantes", afficher_equipes),
             ("Modifier scores", afficher_modification_scores),
             ("Question", afficher_quiz),
+            ("Changer d'utilisateur", login),
             ("Quitter le jeu", quitter),
         ]
         if utilisateur == "Gerant":
-            options.insert(-1, ("Ajouter une question", afficher_ajout_question))
+            options.insert(-2, ("Ajouter une question", afficher_ajout_question))
 
         for texte, action in options:
             tk.Button(
