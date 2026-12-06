@@ -430,6 +430,26 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
         tk.Label(fenetre, text="Supprimer toutes les équipes").pack()
         tk.Label(fenetre, text="Etes-vous vraiment sur de vouloir SUPPRIMER TOUTES LES EQUIPES ?").pack()
 
+        def confirmation():
+            vider_fenetre()
+            tk.Label(fenetre, text="Aucun retour en arriere possible").pack()
+     
+
+            def double_confirm():
+                vider_equipes(equipes)
+                save_data_equipe(equipes)
+                vider_fenetre()
+                tk.Label(fenetre, text="Toutes les équipe ont été supprimées").pack()
+                tk.Button(fenetre, text="Continuer",
+                          command=afficher_gestion_equipes).pack()
+
+            tk.Button(fenetre, text="oui", command=double_confirm).pack()
+            tk.Button(fenetre, text="non", command=afficher_gestion_equipes).pack()
+
+        tk.Button(fenetre, text="Annuler", command=afficher_gestion_equipes).pack()
+        tk.Button(fenetre, text="Supprimer", command=confirmation).pack()  
+
+                
 
         
     def afficher_equipes():
