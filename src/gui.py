@@ -385,7 +385,19 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
         fenetre.title("Supprimer une équipe")
         tk.Label(fenetre, text="Supprimer une équipe")
 
+        if not equipes:
+            tk.Label(fenetre, text="Aucune équipe existe").pack()
+            tk.Button(fenetre, text="Annuler", command=afficher_gestion_equipes).pack()
+            return
 
+        nom_list = []
+        for equipe in equipes:
+            nom_list.append(str(equipe.id) + equipe.nom)
+
+        choix_equipe = ttk.Combobox(fenetre, values=nom_list, state="readonly")
+        choix_equipe.current(0)
+        choix_equipe.pack()
+        
 
 
         
