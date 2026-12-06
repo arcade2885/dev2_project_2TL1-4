@@ -19,7 +19,6 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
     bouton_font = ("Arial", 14)
     bouton_width = 25
     
-    
     def vider_fenetre():
         for widget in fenetre.winfo_children():
             widget.destroy()
@@ -174,7 +173,7 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
             text="Renommer une équipe",
             font=bouton_font,
             width=25,
-            command=lambda: print("Renommer une équipe")
+            command=afficher_renommer_equipe
         ).pack(pady=8)
 
         tk.Button(
@@ -303,7 +302,81 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
             command=afficher_gestion_equipes
         ).pack(pady=10)
 
+    def afficher_renommer_equipe():
+        vider_fenetre()
+        fenetre.title("Renommer une équipe")
 
+        tk.Label(
+            fenetre,
+            text="Renommer une équipe",
+            font=titre_font
+        ).pack(pady=20)
+
+        if not equipes:
+            tk.Label(
+                fenetre,
+                text="Aucune équipe n'existe.",
+                font=texte_font
+            ).pack(pady=20)
+            tk.Button(
+                fenetre,
+                text="Retour au menu principal",
+                font=bouton_font,
+                width=25,
+                command=afficher_menu_principal
+            ).pack(pady=20)
+            return
+
+        choix_equipe = ttk.Combobox(
+            fenetre,
+            values=[f"{equipe.id} - {equipe.nom}" for equipe in equipes],
+            state="readonly",
+            width=50
+        )
+        choix_equipe.current(0)
+        choix_equipe.pack(pady=10)
+
+        tk.Label(fenetre, text="Nouveau nom :").pack()
+        entree_nouveau_nom = tk.Entry(fenetre)
+        entree_nouveau_nom.pack()
+
+        message = tk.Label(fenetre, text="")
+        message.pack(pady=10)
+
+        def renommer():
+            nouveau_nom = entree_nouveau_nom.get()
+            if not nouveau_nom:
+                message.config(text="Veuillez entrer un nouveau nom.")
+                return
+
+            equipe = equipes[choix_equipe.current()]
+            if nouveau_nom in [e.nom for e in equipes]:
+                message.config(text="Le nom de l'équipe ne peut pas être le même qu'une équipe existante.")
+                return
+
+            equipe.nom = nouveau_nom
+            save_data_equipe(equipes)
+
+            choix_equipe["values"] = [f"{e.id} - {e.nom}" for e in equipes]
+            choix_equipe.current(equipes.index(equipe))
+            message.config(text=f"Équipe renommée en {nouveau_nom}.")
+
+        tk.Button(
+            fenetre,
+            text="Renommer",
+            font=bouton_font,
+            width=25,
+            command=renommer
+        ).pack(pady=10)
+
+        tk.Button(
+            fenetre,
+            text="Retour au menu principal",
+            font=bouton_font,
+            width=25,
+            command=afficher_menu_principal
+        ).pack(pady=10)
+        
     def afficher_equipes():
         vider_fenetre()
         fenetre.title("Équipes")
