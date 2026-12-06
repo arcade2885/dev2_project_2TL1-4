@@ -752,11 +752,18 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
             difficulte = choix_difi.get()
             if difficulte == "Difficulté inconnue":
                 difficulte = ""
+                points = 1
             if not question_text or not reponse_text:
                 tk.Label(fenetre, text="Veuillez remplir tous les champs.").pack()
                 return
+            if difficulte == "Facile":
+                points = 1
+            if difficulte == "Moyenne":
+                points = 2
+            if difficulte == "Difficile":
+                points = 3
+            nouvelle_question = CreerQuestion(question_text, reponse_text,points, difficulte)
 
-            nouvelle_question = CreerQuestion(question_text, reponse_text, difficulte)
             mes_questions.append(nouvelle_question)
 
             try:
