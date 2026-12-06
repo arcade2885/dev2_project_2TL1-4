@@ -1,9 +1,9 @@
 import tkinter as tk
 from tkinter import ttk
-from question import CreerQuestion
 from storage import save_data_equipe, save_data_question
 from team_gui import TeamManagementGUI
 from quiz_gui import QuizGUI
+from manage_question_gui import ManageQuestionGUI
 
 def gui(equipes, question, participations, mes_questions, menu_actions):
     fenetre = tk.Tk()
@@ -252,60 +252,21 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
     def afficher_quiz():
         quiz_interface.afficher_quiz()
 
+    question_management = ManageQuestionGUI(
+        fenetre,
+        mes_questions,
+        vider_fenetre,
+        afficher_menu_principal,
+        taille_fenetre,
+        titre_font,
+        texte_font,
+        bouton_font,
+        bouton_width,
+        save_questions=save_data_question,
+    )
+
     def afficher_ajout_question():
-        vider_fenetre()
-        fenetre.title("Ajouter une question")
-        fenetre.geometry(taille_fenetre)
-
-        tk.Label(fenetre, text="Ajouter une question").pack()
-        tk.Label(fenetre, text="Question :").pack()
-        Boite_question = tk.Entry(fenetre)
-        Boite_question.pack()
-        tk.Label(fenetre, text="Réponse : ").pack()
-        Boite_reponse = tk.Entry(fenetre)
-        Boite_reponse.pack()
-        tk.Label(fenetre, text="Difficulté :").pack()
-
-        choix_difi = ttk.Combobox(
-            fenetre,
-            values=["Difficulté inconnue", "Facile", "Moyenne", "Difficile"],
-            state="readonly",
-            
-        )
-        choix_difi.current(0)
-        choix_difi.pack()
-        def ajouter_question():
-            question_text = Boite_question.get()
-            reponse_text = Boite_reponse.get()
-            difficulte = choix_difi.get()
-            if difficulte == "Difficulté inconnue":
-                difficulte = ""
-                points = 1
-            if not question_text or not reponse_text:
-                tk.Label(fenetre, text="Veuillez remplir tous les champs.").pack()
-                return
-            if difficulte == "Facile":
-                points = 1
-            if difficulte == "Moyenne":
-                points = 2
-            if difficulte == "Difficile":
-                points = 3
-            nouvelle_question = CreerQuestion(question_text, reponse_text,points, difficulte)
-
-            mes_questions.append(nouvelle_question)
-
-            try:
-                save_data_question(mes_questions)
-            except OSError as erreur:
-                tk.Label(
-                    fenetre,
-                    text=f"Question ajoutée en mémoire, mais sauvegarde impossible : {erreur}",
-                ).pack()
-            else:
-                tk.Label(fenetre, text="Question ajoutée avec succès !").pack()
-        
-        tk.Button(fenetre, text="Ajouter", command=ajouter_question).pack()
-        tk.Button(fenetre, text="Retour à l'accueil", command=afficher_menu_principal).pack()
+        question_management.afficher_ajout_question()
                 
     def quitter():
         menu_actions["quitter"]()
