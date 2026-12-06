@@ -272,6 +272,9 @@ def main_terminal():
             break
 
 if __name__ == "__main__":
+    main()
+    """
     affichage = input('gui or terminal ? ')
     if affichage == "gui" :main()
     if affichage == "terminal" : main_terminal()
+"""
