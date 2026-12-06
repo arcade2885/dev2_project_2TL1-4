@@ -804,6 +804,11 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
         ).pack(pady=15)
         tk.Button(
             fenetre,
+            text="Manche finale",
+            command=lambda:print("afficher_manche_finale"),
+        ).pack(pady=15)
+        tk.Button(
+            fenetre,
             text="Retour au menu principal",
             command=afficher_menu_principal,
         ).pack(pady=15)
