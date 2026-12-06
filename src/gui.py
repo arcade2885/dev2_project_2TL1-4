@@ -3,7 +3,7 @@ from joker import activer_joker
 from classement import afficher_classement
 from tkinter import ttk
 from question import CreerQuestion
-from equipe import CreerEquipe, SameNameError
+from equipe import CreerEquipe, SameNameError, supp_equipe, vider_equipes
 from storage import save_data_equipe, save_data_question, load_data_question, load_data_equipe
 
 def gui(equipes, question, participations, mes_questions, menu_actions):
@@ -189,7 +189,7 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
             text="Supprimer une équipe",
             font=bouton_font,
             width=25,
-            command=lambda: print("Supprimer une équipe")
+            command=afficher_supprimer_equipes
         ).pack(pady=8)
 
         tk.Button(
@@ -197,7 +197,7 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
             text="Supprimer toutes les équipes",
             font=bouton_font,
             width=25,
-            command=lambda: print("Supprimer toutes les équipes")
+            # command=afficher_supprimer_toutes_equipes
         ).pack(pady=8)
 
         tk.Button(
@@ -376,6 +376,18 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
             width=25,
             command=afficher_menu_principal
         ).pack(pady=10)
+
+
+    
+
+    def afficher_supprimer_equipes():
+        vider_fenetre()
+        fenetre.title("Supprimer une équipe")
+        tk.Label(fenetre, text="Supprimer une équipe")
+
+
+
+
         
     def afficher_equipes():
         vider_fenetre()

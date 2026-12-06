@@ -76,9 +76,15 @@ def supp_toutes_equipes(mes_equipes):
     if confirmation == "oui":
         double_confirm = input("Toute les équipes sont entrain d'etre supprimer êtes vous vraiment sur aucun retour en arriere possible")
         if double_confirm == "oui":
-            mes_equipes.clear()
-            Equipe.id = itertools.count(1)  # reset les id aussi pour repartir de 1.
+            vider_equipes(mes_equipes)
             print("Toute les équipes supprimer")
+
+
+
+
+def vider_equipes(mes_equipes: list):
+    mes_equipes.clear()
+    Equipe.id = itertools.count(1)
 
 
 def renommer_equipe(mes_equipes):
