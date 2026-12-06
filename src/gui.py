@@ -197,7 +197,7 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
             text="Supprimer toutes les équipes",
             font=bouton_font,
             width=25,
-            # command=afficher_supprimer_toutes_equipes
+            command=afficher_supp_tt_equipe
         ).pack(pady=8)
 
         tk.Button(
@@ -422,6 +422,13 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
         tk.Button(fenetre, text="Annuler", command=afficher_gestion_equipes).pack()
         tk.Button(fenetre, text="Supprimer", command=supp).pack()      
 
+
+
+    def afficher_supp_tt_equipe():
+        vider_fenetre()
+        fenetre.title("Supprimer tout les équipes")
+        tk.Label(fenetre, text="Supprimer toutes les équipes").pack()
+        tk.Label(fenetre, text="Etes-vous vraiment sur de vouloir SUPPRIMER TOUTES LES EQUIPES ?").pack()
 
 
         
