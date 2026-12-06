@@ -7,6 +7,12 @@ class question:
         self.__id = next(type(self)._id_counter) if question_id is None else question_id
         self.__question = question
         self.__reponse = reponse
+        if difficulte == "Facile":
+            points = 1
+        if difficulte == "Moyenne":
+            points = 2
+        if difficulte == "Difficile":
+            points = 3
         self.__points = points
         self.__difficulte = difficulte
     @property
@@ -40,18 +46,18 @@ class question:
         return {
             "id": self.id,
             "question": self.question,
-            "réponse": self.reponse,
+            "reponse": self.reponse,
             "points": self.points,
-            "difficulté": self.difficulte
+            "difficulte": self.difficulte
         }
 
     @classmethod
     def from_dict(cls, data: dict):
         return cls(
             question=data.get("question"),
-            reponse=data.get("réponse"),
+            reponse=data.get("reponse"),
             points=data.get("points"),
-            difficulte=data.get("difficulté", "")
+            difficulte=data.get("difficulte", "")
         )
 
 
