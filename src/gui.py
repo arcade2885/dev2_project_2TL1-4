@@ -406,16 +406,18 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
             tk.Label(fenetre, text= "Supprimer l'équipe " + equipe.nom).pack()
 
 
-            tk.Button(fenetre, text="oui", command=confirmation).pack
-            tk.Button(fenetre, text="non", command=afficher_gestion_equipes).pack
+
 
             def confirmation():
-                supp_equipe(equipe, equipe.id)
-                save_data_equipe(equipe)
+                supp_equipe(equipes, equipe.id)
+                save_data_equipe(equipes)
                 vider_fenetre()
                 tk.Label(fenetre, text="Equipe supprimer").pack()
                 tk.Button(fenetre, text="continuer",
                            command=afficher_gestion_equipes).pack()
+
+            tk.Button(fenetre, text="oui", command=confirmation).pack()
+            tk.Button(fenetre, text="non", command=afficher_gestion_equipes).pack()
                 
         tk.Button(fenetre, text="Annuler", command=afficher_gestion_equipes).pack()
         tk.Button(fenetre, text="Supprimer", command=supp).pack()      
