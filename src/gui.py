@@ -622,7 +622,7 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
         else:
             tableau = ttk.Treeview(
                 fenetre,
-                columns=("id", "nom", "score"),
+                columns=("id", "nom", "score","jokerUtilise"),
                 show="headings",
                 height=10
             )
@@ -630,16 +630,17 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
             tableau.heading("id", text="ID")
             tableau.heading("nom", text="Nom")
             tableau.heading("score", text="Score")
-
+            tableau.heading("jokerUtilise", text="Joker Utilisé")
             tableau.column("id", width=80, anchor="center")
             tableau.column("nom", width=300, anchor="center")
             tableau.column("score", width=120, anchor="center")
-
+            tableau.column("jokerUtilise", width=150, anchor="center")
             for equipe in equipes:
+                joker_status = "Oui" if equipe.jokerUtilise else "Non"
                 tableau.insert(
                     "",
                     "end",
-                    values=(equipe.id, equipe.nom, equipe.scoreTotal)
+                    values=(equipe.id, equipe.nom, equipe.scoreTotal, joker_status)
                 )
 
             tableau.pack(pady=10)
