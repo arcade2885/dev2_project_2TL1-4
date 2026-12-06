@@ -26,11 +26,64 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
     style.configure("TCombobox", font=texte_font)
     password = "admin"
     utilisateur = None
+    quiz_output_window = None
+    quiz_output_label = None
+    quiz_jokers_label = None
+    equipes_joker_actif = []
 
     def vider_fenetre():
         for widget in fenetre.winfo_children():
-            widget.destroy()
+            if widget is not quiz_output_window:
+                widget.destroy()
         fenetre.geometry(taille_fenetre)
+
+    def afficher_sortie_quiz(texte):
+        nonlocal quiz_output_window, quiz_output_label, quiz_jokers_label
+        if quiz_output_window is None or not quiz_output_window.winfo_exists():
+            quiz_output_window = tk.Toplevel(fenetre)
+            quiz_output_window.configure(bg="#f0f0f0")
+            quiz_output_window.title("Affichage du quiz")
+            quiz_output_window.geometry(taille_fenetre)
+            quiz_output_window.resizable(False, False)
+            quiz_output_window.transient(fenetre)
+
+            tk.Label(
+                quiz_output_window,
+                text="Soirée Quiz",
+                font=titre_font,
+                bg="#f0f0f0",
+            ).pack(pady=25)
+            quiz_jokers_label = tk.Label(
+                quiz_output_window,
+                text="",
+                font=sous_titre_font,
+                bg="#f0f0f0",
+                wraplength=620,
+            )
+            quiz_jokers_label.pack(pady=15)
+            quiz_output_label = tk.Label(
+                quiz_output_window,
+                text="",
+                font=texte_font,
+                bg="#f0f0f0",
+                wraplength=620,
+                justify="center",
+            )
+            quiz_output_label.pack(expand=True, pady=25)
+
+        noms_equipes = ", ".join(equipes_joker_actif) or "personne"
+        quiz_jokers_label.config(text=f"Jokers activés par : {noms_equipes}")
+        quiz_output_label.config(text=texte)
+        quiz_output_window.deiconify()
+        quiz_output_window.lift()
+
+    def fermer_sortie_quiz():
+        nonlocal quiz_output_window, quiz_output_label, quiz_jokers_label
+        if quiz_output_window is not None and quiz_output_window.winfo_exists():
+            quiz_output_window.destroy()
+        quiz_output_window = None
+        quiz_output_label = None
+        quiz_jokers_label = None
 
     def login():
         vider_fenetre()
@@ -89,6 +142,7 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
         ).pack(pady=10)
 
     def afficher_menu_principal():
+        fermer_sortie_quiz()
         vider_fenetre()
         fenetre.title("Menu principal")
         fenetre.geometry(taille_fenetre)
@@ -605,6 +659,21 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
             fenetre,text="Choisissez une question",font=sous_titre_font
         ).pack(pady=30)
 
+        if not mes_questions:
+            tk.Label(
+                fenetre,
+                text="Aucune question n'est disponible.",
+                font=texte_font,
+            ).pack(pady=20)
+            tk.Button(
+                fenetre,
+                text="Retour au quiz",
+                font=bouton_font,
+                width=bouton_width,
+                command=afficher_quiz,
+            ).pack(pady=15)
+            return
+
         liste = [q.question for q in mes_questions]
         choix = ttk.Combobox(fenetre, values=liste, state="readonly", width=80)
         choix.current(0)
@@ -612,7 +681,7 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
 
         tk.Button(
             fenetre,
-            text="Confirmer",
+            text="Choisir la question",
             font=bouton_font,
             width=bouton_width,
             command=lambda: afficher_question(choix.current()),
@@ -626,10 +695,17 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
         ).pack(pady=15)
 
     def afficher_question(index):
+        if index < 0:
+            return
         vider_fenetre()
         fenetre.title("Question")
 
-        tk.Label(fenetre, text=mes_questions[index].question).pack(pady=20)
+        afficher_sortie_quiz("Question :\n\n" + mes_questions[index].question)
+        tk.Label(
+            fenetre,
+            text="La question est affichée dans la fenêtre du quiz.",
+            font=texte_font,
+        ).pack(pady=20)
         tk.Button(
             fenetre,
             text="Afficher la réponse",
@@ -647,8 +723,10 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
 
         tk.Label(
             fenetre,
-            text="Réponse : " + mes_questions[index].reponse,
+            text="La réponse est affichée dans la fenêtre du quiz.",
+            font=texte_font,
         ).pack(pady=20)
+        afficher_sortie_quiz("Réponse :\n\n" + mes_questions[index].reponse)
         tk.Label(
                     fenetre,
                     text="quelle équipe a répondu ?"
@@ -725,6 +803,7 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
     def afficher_quiz():
         nonlocal nb_jocker_actif
         nb_jocker_actif = 0
+        equipes_joker_actif.clear()
         vider_fenetre()
         fenetre.title("Soiré Quiz")
         fenetre.geometry(taille_fenetre)
@@ -745,6 +824,8 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
             ).pack(pady=20)
             return
 
+        afficher_sortie_quiz("En attente de la question.")
+
         choix_equipe = ttk.Combobox(
             fenetre,
             values=[
@@ -759,25 +840,32 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
 
         message = tk.Label(fenetre, text="")
         message.pack()
+        jokers_label = tk.Label(
+            fenetre,
+            text="Jokers activés par : personne",
+            font=texte_font,
+        )
+        jokers_label.pack(pady=5)
         classement = tk.Label(fenetre, text=afficher_classement(equipes))
         classement.pack()
 
         def bouton_joker():
             nonlocal nb_jocker_actif
-            try:
-                num = int(choix_equipe.current())
-            except ValueError:
-                message.config(text="Numéro pas valide!!")
-                print(choix_equipe.current())
+            num = choix_equipe.current()
+            if num < 0:
+                message.config(text="Choisissez une équipe.")
                 return
             if equipes[num].jokerUtilise:
                 message.config(text="Le joker a déjà été utilisé pour cette équipe.")
                 return
             equipes[num].utiliserJoker()
             nb_jocker_actif += 1
-            tk.Label(
-                fenetre, text=f"Le joker a été activé pour l'équipe {equipes[num].nom}."
-            ).pack()
+            equipes_joker_actif.append(equipes[num].nom)
+            jokers_label.config(
+                text="Jokers activés par : " + ", ".join(equipes_joker_actif)
+            )
+            message.config(text=f"Joker activé pour l'équipe {equipes[num].nom}.")
+            afficher_sortie_quiz("En attente de la question.")
 
         tk.Button(
             fenetre,
