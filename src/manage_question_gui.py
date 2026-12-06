@@ -65,6 +65,8 @@ class ManageQuestionGUI:
         def ajouter_question():
             question_texte = boite_question.get()
             reponse_texte = boite_reponse.get()
+            question_texte = question_texte.strip()
+            reponse_texte = reponse_texte.strip()
             if not question_texte or not reponse_texte:
                 message.config(text="Veuillez remplir tous les champs.")
                 return
