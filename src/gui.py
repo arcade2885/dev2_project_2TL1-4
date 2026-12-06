@@ -18,10 +18,68 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
     texte_font = ("Arial", 14)
     bouton_font = ("Arial", 14)
     bouton_width = 25
-    
+    password = "admin"
+    utilisateur = None
+
     def vider_fenetre():
         for widget in fenetre.winfo_children():
             widget.destroy()
+
+    def login():
+        vider_fenetre()
+        fenetre.title("Login")
+        fenetre.geometry("400x300")
+        tk.Label(fenetre, text="Login", font=titre_font).pack(pady=30)
+        choix_user = ttk.Combobox(
+            fenetre,
+            values=["serveur", "Gerant"],
+            state="readonly",
+            width=50
+        )
+        choix_user.current(0)
+        choix_user.pack(pady=10)
+
+        password_frame = tk.Frame(fenetre, bg="#f0f0f0")
+        password_frame.pack(pady=10)
+        password_label = tk.Label(
+            password_frame,
+            text="Mot de passe :",
+            font=texte_font,
+            bg="#f0f0f0",
+        )
+        password_entry = tk.Entry(password_frame, show="*", font=texte_font)
+
+        def afficher_champ_mot_de_passe(_event=None):
+            if choix_user.get() == "Gerant":
+                password_label.pack()
+                password_entry.pack()
+            else:
+                password_label.pack_forget()
+                password_entry.pack_forget()
+                password_entry.delete(0, tk.END)
+
+        choix_user.bind("<<ComboboxSelected>>", afficher_champ_mot_de_passe)
+
+        message = tk.Label(fenetre, text="", font=texte_font, bg="#f0f0f0")
+        message.pack(pady=5)
+
+        def valider_login():
+            nonlocal utilisateur
+            utilisateur_choisi = choix_user.get()
+            if utilisateur_choisi == "Gerant" and password_entry.get() != password:
+                message.config(text="Mot de passe incorrect.")
+                return
+
+            utilisateur = utilisateur_choisi
+            afficher_menu_principal()
+
+        tk.Button(
+            fenetre,
+            text="Login",
+            font=bouton_font,
+            width=bouton_width,
+            command=valider_login,
+        ).pack(pady=10)
 
     def afficher_menu_principal():
         vider_fenetre()
@@ -31,14 +89,16 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
         tk.Label(
             fenetre,text="Menu Principal",font=titre_font,bg="#f0f0f0"
         ).pack(pady=30)
-        options = (
+        options = [
             ("Gérer les équipes", afficher_gestion_equipes),
             ("Afficher les équipes existantes", afficher_equipes),
             ("Modifier scores", afficher_modification_scores),
             ("Question", afficher_quiz),
-            ("ajouter question", afficher_ajout_question),
             ("Quitter le jeu", quitter),
-        )
+        ]
+        if utilisateur == "Gerant":
+            options.insert(-1, ("Ajouter une question", afficher_ajout_question))
+
         for texte, action in options:
             tk.Button(
                 fenetre,text=texte,font=bouton_font,width=bouton_width,command=action
@@ -784,5 +844,5 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
         fenetre.destroy()
 
     fenetre.protocol("WM_DELETE_WINDOW", quitter)
-    afficher_menu_principal()
+    login()
     fenetre.mainloop()
