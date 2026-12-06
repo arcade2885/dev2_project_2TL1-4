@@ -11,24 +11,31 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
     fenetre = tk.Tk()
     fenetre.configure(bg="#f0f0f0")
     fenetre.title("Menu principal")
-    fenetre.geometry("700x600")
+    taille_fenetre = "700x600"
+    fenetre.geometry(taille_fenetre)
     fenetre.resizable(False, False)
     titre_font = ("Arial", 22, "bold")
     sous_titre_font = ("Arial", 18, "bold")
     texte_font = ("Arial", 14)
     bouton_font = ("Arial", 14)
     bouton_width = 25
+    fenetre.option_add("*Font", texte_font)
+    style = ttk.Style(fenetre)
+    style.theme_use("clam")
+    style.configure(".", font=texte_font)
+    style.configure("TCombobox", font=texte_font)
     password = "admin"
     utilisateur = None
 
     def vider_fenetre():
         for widget in fenetre.winfo_children():
             widget.destroy()
+        fenetre.geometry(taille_fenetre)
 
     def login():
         vider_fenetre()
         fenetre.title("Login")
-        fenetre.geometry("400x300")
+        fenetre.geometry(taille_fenetre)
         tk.Label(fenetre, text="Login", font=titre_font).pack(pady=30)
         choix_user = ttk.Combobox(
             fenetre,
@@ -84,7 +91,7 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
     def afficher_menu_principal():
         vider_fenetre()
         fenetre.title("Menu principal")
-        fenetre.geometry("700x600")
+        fenetre.geometry(taille_fenetre)
 
         tk.Label(
             fenetre,text="Menu Principal",font=titre_font,bg="#f0f0f0"
@@ -107,7 +114,7 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
     def afficher_modification_scores():
         vider_fenetre()
         fenetre.title("Modifier les scores")
-        fenetre.geometry("600x450")
+        fenetre.geometry(taille_fenetre)
 
         tk.Label(
             fenetre,
@@ -210,7 +217,7 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
     def afficher_gestion_equipes():
         vider_fenetre()
         fenetre.title("Gestion des équipes")
-        fenetre.geometry("500x450")
+        fenetre.geometry(taille_fenetre)
 
 
             
@@ -271,7 +278,7 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
     def creer_equipe():
         vider_fenetre()
         fenetre.title("Créer une équipe")
-        fenetre.geometry("600x450")           
+        fenetre.geometry(taille_fenetre)
         tk.Label(
             fenetre,
             text="Créer une équipe",
@@ -535,7 +542,7 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
             foreground="black",
             fieldbackground="#f5f5f5",
             rowheight=32,
-            font=("Arial", 13)
+            font=texte_font
         )
 
         style.configure(
@@ -719,7 +726,7 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
         nb_jocker_actif = 0
         vider_fenetre()
         fenetre.title("Soiré Quiz")
-        fenetre.geometry("700x400")
+        fenetre.geometry(taille_fenetre)
 
         if not equipes:
             tk.Label(
@@ -790,7 +797,7 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
     def afficher_ajout_question():
         vider_fenetre()
         fenetre.title("Ajouter une question")
-        fenetre.geometry("700x600")
+        fenetre.geometry(taille_fenetre)
 
         tk.Label(fenetre, text="Ajouter une question").pack()
         tk.Label(fenetre, text="Question :").pack()
