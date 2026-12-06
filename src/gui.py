@@ -266,6 +266,7 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
         def confirmer():
             for equipe in equipes:
                 equipe.scoreTotal = 0
+                equipe.jokerUtilise = False  # Réinitialiser l'état du joker pour chaque équipe
 
             save_data_equipe(equipes)
 
