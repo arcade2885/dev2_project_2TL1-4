@@ -757,8 +757,16 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
                 message.config(text="Le nombre de points doit être supérieur à 0.")
                 return
 
+            if equipe_index < 0:
+                message.config(text="Choisissez une équipe.")
+                return
+
             equipe = equipes[equipe_index]
             equipe.ajouterPoints(points)
+            afficher_sortie_quiz(
+                f"Réponse :\n\n{mes_questions[index].reponse}\n\n"
+                f"{points} points ajoutés à l'équipe {equipe.nom}."
+            )
 
             try:
                 save_data_equipe(equipes)
