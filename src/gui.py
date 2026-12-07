@@ -178,7 +178,11 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
             if ajouter:
                 equipe.ajouterPoints(points)
             else:
-                equipe.retirerPoints(points)
+                if equipe.scoreTotal < points:
+                    message.config(text=f"Impossible de retirer {points} points : {equipe.nom} n'a que {equipe.scoreTotal} points.")
+                    return
+                else:
+                    equipe.retirerPoints(points)
 
             try:
                 save_data_equipe(equipes)
