@@ -204,7 +204,7 @@ def afficherReponse(choix1,listeQuestion):
 
         if choix2 == "oui":
             print("Réponse :",listeQuestion[choix1-1].reponse)
-        elif choix2 == "Quitter":
+        elif choix2 == "quitter":
             break
         else:
             print("Et maintenant ?.")
