@@ -78,11 +78,11 @@ class TeamManagementGUI:
             text="Créer une équipe",
             font=self.titre_font,
             bg="#f0f0f0",
-        ).pack(pady=25)
+        ).pack()
         tk.Label(self.fenetre, text="Créer une équipe").pack()
         tk.Label(self.fenetre, text="Nom de l'équipe :").pack()
         boite_equipe = tk.Entry(self.fenetre)
-        boite_equipe.pack()
+        boite_equipe.pack(pady=10)
 
         def ajouter_equipe():
             input_nom = boite_equipe.get()
@@ -90,7 +90,7 @@ class TeamManagementGUI:
                 tk.Label(
                     self.fenetre,
                     text="Veuillez entrer un nom d'équipe.",
-                ).pack()
+                ).pack(pady=10)
                 return
             try:
                 new_team = CreerEquipe(input_nom, self.equipes)
@@ -112,12 +112,12 @@ class TeamManagementGUI:
             self.fenetre,
             text="Ajouter",
             command=ajouter_equipe,
-        ).pack()
+        ).pack(pady=10)
         tk.Button(
             self.fenetre,
             text="Retour à la gestion des équipes",
             command=self.afficher_gestion_equipes,
-        ).pack()
+        ).pack(pady=10)
         tk.Button(
             self.fenetre,
             text="Retour à l'accueil",
