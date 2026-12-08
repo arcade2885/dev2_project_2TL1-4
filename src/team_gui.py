@@ -286,7 +286,7 @@ class TeamManagementGUI:
             tk.Label(
                 self.fenetre,
                 text="Supprimer l'équipe " + equipe.nom,
-            ).pack()
+            ).pack(pady=10)
 
             def confirmation():
                 supp_equipe(self.equipes, equipe.id)
@@ -297,29 +297,33 @@ class TeamManagementGUI:
                     self.fenetre,
                     text="continuer",
                     command=self.afficher_gestion_equipes,
-                ).pack()
+                ).pack(pady=10)
 
             tk.Button(
                 self.fenetre,
                 text="oui",
                 command=confirmation,
-            ).pack()
+            ).pack(
+                pady=10)
             tk.Button(
                 self.fenetre,
                 text="non",
                 command=self.afficher_gestion_equipes,
-            ).pack()
+            ).pack(
+                pady=10)
 
         tk.Button(
             self.fenetre,
             text="Annuler",
             command=self.afficher_gestion_equipes,
-        ).pack()
+        ).pack(
+            pady=10)
         tk.Button(
             self.fenetre,
             text="Supprimer",
             command=supprimer,
-        ).pack()
+        ).pack(
+            pady=10)
 
     def afficher_supp_tt_equipe(self):
         self.vider_fenetre()
@@ -327,18 +331,19 @@ class TeamManagementGUI:
         tk.Label(
             self.fenetre,
             text="Supprimer toutes les équipes",
-        ).pack()
+        ).pack(pady=10)
         tk.Label(
             self.fenetre,
             text="Etes-vous vraiment sur de vouloir SUPPRIMER TOUTES LES EQUIPES ?",
-        ).pack()
+        ).pack(pady=10)
 
         def confirmation():
             self.vider_fenetre()
             tk.Label(
                 self.fenetre,
                 text="Aucun retour en arriere possible",
-            ).pack()
+            ).pack(
+                pady=10)
 
             def double_confirm():
                 vider_equipes(self.equipes)
@@ -347,34 +352,40 @@ class TeamManagementGUI:
                 tk.Label(
                     self.fenetre,
                     text="Toutes les équipe ont été supprimées",
-                ).pack()
+                ).pack(
+                    pady=10)
                 tk.Button(
                     self.fenetre,
                     text="Continuer",
                     command=self.afficher_gestion_equipes,
-                ).pack()
+                ).pack(
+                    pady=10)
 
             tk.Button(
                 self.fenetre,
                 text="oui",
                 command=double_confirm,
-            ).pack()
+            ).pack(
+                pady=10)
             tk.Button(
                 self.fenetre,
                 text="non",
                 command=self.afficher_gestion_equipes,
-            ).pack()
+            ).pack(
+                pady=10)
 
         tk.Button(
             self.fenetre,
             text="Annuler",
             command=self.afficher_gestion_equipes,
-        ).pack()
+        ).pack(
+            pady=10)
         tk.Button(
             self.fenetre,
             text="Supprimer",
             command=confirmation,
-        ).pack()
+        ).pack(
+            pady=10)
 
     def afficher_equipes(self):
         self.vider_fenetre()
