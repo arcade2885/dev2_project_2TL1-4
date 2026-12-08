@@ -7,6 +7,7 @@ from manage_question_gui import ManageQuestionGUI
 
 def gui(equipes, question, participations, mes_questions, menu_actions):
     fenetre = tk.Tk()
+    fenetre.iconbitmap('icon.ico')
     fenetre.configure(bg="#f0f0f0")
     fenetre.title("Menu principal")
     taille_fenetre = "700x600"
