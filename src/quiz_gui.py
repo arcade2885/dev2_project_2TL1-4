@@ -37,8 +37,8 @@ class QuizGUI:
         self.bouton_font = bouton_font
         self.bouton_width = bouton_width
         self.save_teams = save_teams
-        self.nb_jokers_actifs = 0
         self.equipes_joker_actif = []
+        self.equipes_joker_actif_ids = set()
         self.quiz_output_window = None
         self.quiz_output_label = None
         self.quiz_jokers_label = None
@@ -98,8 +98,8 @@ class QuizGUI:
         self.quiz_jokers_label = None
 
     def afficher_quiz(self):
-        self.nb_jokers_actifs = 0
         self.equipes_joker_actif.clear()
+        self.equipes_joker_actif_ids.clear()
         self.vider_fenetre()
         self.fenetre.title("Soiré Quiz")
         self.fenetre.geometry(self.taille_fenetre)
@@ -160,8 +160,8 @@ class QuizGUI:
 
             equipe = self.equipes[num]
             equipe.utiliserJoker()
-            self.nb_jokers_actifs += 1
             self.equipes_joker_actif.append(equipe.nom)
+            self.equipes_joker_actif_ids.add(equipe.id)
             jokers_label.config(
                 text="Jokers activés par : "
                 + ", ".join(self.equipes_joker_actif)
@@ -303,6 +303,8 @@ class QuizGUI:
                 return
 
             equipe = self.equipes[equipe_index]
+            if equipe.id in self.equipes_joker_actif_ids:
+                points *= 2
             equipe.ajouterPoints(points)
             self.afficher_sortie_quiz(
                 f"Réponse :\n\n{self.mes_questions[index].reponse}\n\n"
@@ -326,13 +328,11 @@ class QuizGUI:
                 choix_equipe.current(self.equipes.index(equipe))
                 message.config(text=f"Score de {equipe.nom} mis à jour.")
 
-        points = 2 ** self.nb_jokers_actifs
-        if self.mes_questions[index].difficulte == "Facile":
-            points *= 1
-        elif self.mes_questions[index].difficulte == "Moyenne":
-            points *= 2
+        points = 1
+        if self.mes_questions[index].difficulte == "Moyenne":
+            points = 2
         elif self.mes_questions[index].difficulte == "Difficile":
-            points *= 3
+            points = 3
 
         tk.Button(
             self.fenetre,
