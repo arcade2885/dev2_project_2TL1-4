@@ -42,6 +42,10 @@ class QuizGUI:
         self.quiz_output_window = None
         self.quiz_output_label = None
         self.quiz_jokers_label = None
+        self.jokers_actifs = {}
+
+        for equipe in self.equipes:
+            self.jokers_actifs[equipe.id] = False
 
     def afficher_sortie_quiz(self, texte):
         if (
@@ -169,11 +173,28 @@ class QuizGUI:
             message.config(text=f"Joker activé pour l'équipe {equipe.nom}.")
             self.afficher_sortie_quiz("En attente de la question.")
 
-        tk.Button(
-            self.fenetre,
-            text="Activer joker",
-            command=bouton_joker,
-        ).pack()
+        for equipe in self.equipes:
+            ligne = tk.Frame(self.fenetre)
+            ligne.pack(pady=5)
+
+            tk.Label(
+                ligne,
+                text=f"{equipe.nom} ({equipe.scoreTotal} pts)",
+                width=25,
+                anchor="w"
+            ).pack(side="left")
+
+            bouton = tk.Button(
+                ligne,
+                text="Activer",
+                width=12
+            )
+
+            bouton.config(
+                command=lambda e=equipe, b=bouton: changer_joker(e, b)
+            )
+
+            bouton.pack(side="left", padx=10)
         tk.Button(
             self.fenetre,
             text="Continuer",
@@ -356,3 +377,11 @@ class QuizGUI:
             text="Retour au menu principal",
             command=self.afficher_menu_principal,
         ).pack(pady=15)
+
+        def changer_joker(equipe, bouton):
+            if self.jokers_actifs[equipe.id]:
+                self.jokers_actifs[equipe.id] = False
+                bouton.config(text="Activer")
+            else:
+                self.jokers_actifs[equipe.id] = True
+                bouton.config(text="Désactiver")
