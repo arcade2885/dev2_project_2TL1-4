@@ -183,7 +183,7 @@ class QuizGUI:
             tk.Label(
                 ligne,
                 text=f"{equipe.nom}",
-                width=25,
+                width=15,
                 anchor="w",
             ).pack(side="left")
 
@@ -208,7 +208,7 @@ class QuizGUI:
                 self.changer_joker(e, b, jokers_label)
             )
 
-            bouton.pack(side="left", padx=10)
+            bouton.pack(side="left", padx=5)
 
         tk.Button(
             self.fenetre,
