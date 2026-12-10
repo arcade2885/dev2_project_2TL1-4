@@ -44,6 +44,7 @@ class QuizGUI:
         self.quiz_output_label = None
         self.quiz_jokers_label = None
         self.jokers_actifs = {}
+        self.points_ajoutes = {}
 
         for equipe in self.equipes:
             self.jokers_actifs[equipe.id] = False
@@ -314,59 +315,54 @@ class QuizGUI:
             self.fenetre,
             text="quelle équipe a répondu ?",
         ).pack(pady=20)
-        choix_equipe = ttk.Combobox(
-            self.fenetre,
-            values=[
-                f"{equipe.id} - {equipe.nom} ({equipe.scoreTotal} points)"
-                for equipe in self.equipes
-            ],
-            state="readonly",
-            width=50,
-        )
-        choix_equipe.current(0)
-        choix_equipe.pack(pady=10)
 
         message = tk.Label(self.fenetre, text="")
         message.pack()
 
-        def ajouter_point(nb_points: int, equipe_index: int):
-            try:
-                points = int(nb_points)
-            except ValueError:
-                message.config(text="Entrez un nombre entier de points.")
-                return
+        def changer_points(equipe, bouton, label, points):
 
-            if points <= 0:
-                message.config(text="Le nombre de points doit être supérieur à 0.")
-                return
-            if equipe_index < 0:
-                message.config(text="Choisissez une équipe.")
-                return
+            if not self.points_donnes[equipe.id]:
 
-            equipe = self.equipes[equipe_index]
-            if self.jokers_actifs[equipe.id]:
-                points *= 2
+                points_a_ajouter = points
 
-                self.jokers_actifs[equipe.id] = False
-                self.equipes_joker_actif_ids.discard(equipe.id)
+                if self.jokers_actifs[equipe.id]:
+                    points_a_ajouter *= 2
 
-                if equipe.nom in self.equipes_joker_actif:
-                    self.equipes_joker_actif.remove(equipe.nom)
+                    self.jokers_actifs[equipe.id] = False
+                    self.equipes_joker_actif_ids.discard(equipe.id)
 
-                equipe.jokerUtilise = True
+                    if equipe.nom in self.equipes_joker_actif:
+                        self.equipes_joker_actif.remove(equipe.nom)
 
-                if equipe.id in self.boutons_joker:
-                    try:
-                        self.boutons_joker[equipe.id].config(
-                            text="Joker utilisé",
-                            state="disabled"
-                        )
-                    except tk.TclError:
-                        pass
-            equipe.ajouterPoints(points)
-            self.afficher_sortie_quiz(
-                f"Réponse :\n\n{self.mes_questions[index].reponse}\n\n"
-                f"{points} points ajoutés à l'équipe {equipe.nom}."
+                    equipe.jokerUtilise = True
+
+                    if equipe.id in self.boutons_joker:
+                        try:
+                            self.boutons_joker[equipe.id].config(
+                                text="Joker utilisé",
+                                state="disabled"
+                            )
+                        except tk.TclError:
+                            pass
+
+                equipe.ajouterPoints(points_a_ajouter)
+                self.points_ajoutes[equipe.id] = points_a_ajouter
+
+                self.points_donnes[equipe.id] = True
+                bouton.config(text="Annuler")
+
+                self.afficher_sortie_quiz(
+                    f"{points_a_ajouter} points ajoutés à l'équipe {equipe.nom}."
+                )
+
+            else:
+                equipe.retirerPoints(self.points_ajoutes[equipe.id])
+
+                self.points_donnes[equipe.id] = False
+                bouton.config(text="Ajouter les points")
+
+            label.config(
+                text=f"{equipe.nom} ({equipe.scoreTotal} points)"
             )
 
             try:
@@ -379,11 +375,6 @@ class QuizGUI:
                     )
                 )
             else:
-                choix_equipe["values"] = [
-                    f"{e.id} - {e.nom} ({e.scoreTotal} points)"
-                    for e in self.equipes
-                ]
-                choix_equipe.current(self.equipes.index(equipe))
                 message.config(text=f"Score de {equipe.nom} mis à jour.")
 
         points = 1
@@ -392,11 +383,33 @@ class QuizGUI:
         elif self.mes_questions[index].difficulte == "Difficile":
             points = 3
 
-        tk.Button(
-            self.fenetre,
-            text=" ajouter point",
-            command=lambda: ajouter_point(points, choix_equipe.current()),
-        ).pack(pady=15)
+        self.points_donnes = {}
+
+        for equipe in self.equipes:
+            self.points_donnes[equipe.id] = False
+
+            ligne = tk.Frame(self.fenetre)
+            ligne.pack(pady=5)
+
+            label = tk.Label(
+                ligne,
+                text=f"{equipe.nom} ({equipe.scoreTotal} points)",
+                width=30,
+                anchor="w"
+            )
+            label.pack(side="left")
+            bouton = tk.Button(
+                ligne,
+                text="Ajouter les points",
+                width=15
+            )
+
+            bouton.config(
+                command=lambda e=equipe, b=bouton, l=label:
+                changer_points(e, b, l, points)
+            )
+
+            bouton.pack(side="left")
 
         tk.Button(
             self.fenetre,
