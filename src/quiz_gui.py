@@ -328,7 +328,8 @@ class QuizGUI:
                 if self.jokers_actifs[equipe.id]:
                     points_a_ajouter *= 2
 
-                    self.jokers_actifs[equipe.id] = False
+                    self.jokers_actifs[equipe.id] = True
+                    equipe.jokerUtilise = False
                     self.equipes_joker_actif_ids.discard(equipe.id)
 
                     if equipe.nom in self.equipes_joker_actif:
