@@ -25,12 +25,19 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
     style.configure("TCombobox", font=texte_font)
     password = "admin"
     utilisateur = None
+    ouvrir_terminal = False
 
     def vider_fenetre():
         for widget in fenetre.winfo_children():
             if not isinstance(widget, tk.Toplevel):
                 widget.destroy()
         fenetre.geometry(taille_fenetre)
+
+    def afficher_terminal():
+        nonlocal ouvrir_terminal
+        ouvrir_terminal = True
+        quiz_interface.fermer_sortie_quiz()
+        fenetre.destroy()
 
     def login():
         vider_fenetre()
@@ -105,6 +112,11 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
             ("Changer d'utilisateur", login),
             ("Quitter le jeu", quitter),
         ]
+        tk.Button(
+            fenetre,
+            text="Version Terminal",
+            command=afficher_terminal,
+        ).place(x=-10, y=-10)
         if utilisateur == "Gerant":
             options.insert(-2, ("Ajouter une question", afficher_ajout_question))
 
@@ -280,3 +292,4 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
     fenetre.protocol("WM_DELETE_WINDOW", quitter)
     login()
     fenetre.mainloop()
+    return ouvrir_terminal

@@ -37,7 +37,8 @@ def main():
         "ajouter_question": ajouter_question,
         "quitter": end_game,
     }
-    gui(mes_equipes, question, participations, mes_questions, menu_actions)
+    if gui(mes_equipes, question, participations, mes_questions, menu_actions):
+        main_terminal()
             
 def gerer_equipes():
     while True:
