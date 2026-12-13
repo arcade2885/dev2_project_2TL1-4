@@ -212,6 +212,8 @@ def afficherReponse(choix1,listeQuestion):
             print("Et maintenant ?.")
 
 
+
+
 def new_team():
     try:
         input_nom = input("Entrez le nom de la nouvelle équipe : ")
@@ -226,18 +228,39 @@ def end_game():
     save_data(mes_equipes)
 
 
+def login():
+    """
+    Pre:
+    Post: renvoie "serveur ou gerant" 
+    """
+
+    while True:
+        choix = input("Utilisateur : \n 1. serveur \n 2. Gerant \n Qui êtes vous ? :" )
+        if choix == "1":
+            return "serveur"
+        if choix == "2":
+            if input("Mot de passe :") == "admin":
+                return "Gerant"
+            print("Mot de passe incorrect!")
+
+    
+
+
 def main_terminal():
     jocker_active = False
+    utilisateur = login()
     while True:
         print("\nMenu principal :")
         print("1. Gérer les équipes")
         print("2. Afficher les équipes existantes")
         print("3. Modifier scores")
         print("4. Question")
-        print("5. ajouter question")
+        if utilisateur == "Gerant":
+            print("5. ajouter question")
         print("6. Quitter le jeu")
+        print("7. Changer d'utilisateur")
         
-        input_choice = input("Choisissez une option (1-6) : ")
+        input_choice = input("Choisissez une option (1-7) : ")
         if input_choice == "1":
             gerer_equipes()
             
@@ -267,11 +290,14 @@ def main_terminal():
                     continue
                 elif sub_choice == "2":
                     break
-        elif input_choice == "5":
+        elif input_choice == "5" and utilisateur == "Gerant":
             ajouter_question()
         elif input_choice == "6":
             end_game()
             break
+
+        elif input_choice == "7":
+            utilisateur = login()
 
 if __name__ == "__main__":
     main()
