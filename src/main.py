@@ -140,7 +140,7 @@ def ajouter_question():
     save_data_question(mes_questions)
 
 
-def add_points(jocker):
+def add_points(jokers, points_question):
     """
     Pre:mes_equipes contient des objets équipe avec un identifiant et
     une méthode ajouterPoints(). Pour garantir l'ajout de points, l'utilisateur saisit un identifiant numérique correspondant à une équipe
@@ -155,10 +155,11 @@ def add_points(jocker):
         input_choice = int(input("Entrez le ID de l'équipe : "))
     except ValueError:
         print("Entrer un chiffre et pas une lettre ou un id valide")
+        return
     for equipe in mes_equipes:
         if equipe.id == input_choice:  
-            points = 1
-            if jocker:
+            points = points_question
+            if equipe.id in jokers:
                 points *= 2
             equipe.ajouterPoints(points)
             print(f"\n{points} points ajoutés à l'équipe {equipe.nom}.")
@@ -257,7 +258,7 @@ def main_terminal():
 
                 choix = afficherQuestion(mes_questions)
                 afficherReponse(choix, mes_questions)
-                add_points(jocker_active)
+                add_points(jocker_active, mes_questions[choix - 1].points)
                 print(afficher_classement(mes_equipes))
                 print("\n1. Continuer avec une autre question")
                 print("2. Retour au menu principal")
