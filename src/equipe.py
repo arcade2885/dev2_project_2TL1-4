@@ -50,7 +50,7 @@ def list_equipes(mes_equipes):
         print("\n Équipes existantes :")
         for equipe in mes_equipes:
 
-            
+
             if equipe.jokerUtilise:
                 print(equipe, "- joker utilisé")
             else:
@@ -117,4 +117,6 @@ def renommer_equipe(mes_equipes):
 
             
             e.nom = equipe_renommer
+            print(f"Équipe renommée en {equipe_renommer}.")
             return
+    print("Aucune équipe n'a cet id.")

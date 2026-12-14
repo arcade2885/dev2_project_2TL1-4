@@ -81,6 +81,7 @@ def gerer_equipes():
 
             supp_equipe(mes_equipes, id_equipe)
             save_data(mes_equipes)
+            print("Équipe supprimée.")
             
         elif choix == "5":
             supp_toutes_equipes(mes_equipes)
@@ -161,6 +162,7 @@ def ajouter_question():
 
     mes_questions.append(CreerQuestion(question_txt, reponse_txt, nombre_de_point, dificulter))
     save_data_question(mes_questions)
+    print("Question ajoutée avec succès !")
 
 
 
@@ -251,6 +253,7 @@ def new_team():
         new_team = CreerEquipe(input_nom, mes_equipes)
         mes_equipes.append(new_team)
         save_data(mes_equipes)
+        print("Équipe ajoutée avec succès !")
     except SameNameError as e:
         print(e)
 
