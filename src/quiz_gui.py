@@ -76,7 +76,7 @@ class QuizGUI:
                 text="",
                 font=self.sous_titre_font,
                 bg="#f0f0f0",
-                wraplength=620,
+                justify="center"
             )
             self.quiz_jokers_label.pack(pady=15)
             self.quiz_output_label = tk.Label(
@@ -608,17 +608,18 @@ class QuizGUI:
 
             return
 
-        # Sinon on continue le départage
-        self.afficher_sortie_quiz(
-            equipe.nom + " gagne sa place en finale !\n\n"
-                         "Places restantes : "
-            +
-            str(3 - len(self.equipes_finalistes))
-        )
+        # Sinon on continue uniquement s'il reste des équipes
+        if len(self.equipes_finalistes) < 3:
+            self.afficher_sortie_quiz(
+                equipe.nom + " gagne sa place en finale !\n\n"
+                             "Places restantes : "
+                +
+                str(3 - len(self.equipes_finalistes))
+            )
 
-        self.departager_equipes(
-            self.equipes_departage
-        )
+            self.departager_equipes(
+                self.equipes_departage
+            )
 
     def demarrer_manche_finale(self, finalistes):
 
@@ -673,6 +674,22 @@ class QuizGUI:
             command=self.reactiver_reponses_finale
         ).pack(pady=10)
 
+        self.afficher_sortie_quiz(
+            "Finale prête !\n\n"
+            +
+            self.finalistes[0].nom
+            +
+            " : Ctrl gauche\n\n"
+            +
+            self.finalistes[1].nom
+            +
+            " : Espace\n\n"
+            +
+            self.finalistes[2].nom
+            +
+            " : Ctrl droit"
+        )
+
     def afficher_question_finale(self, index):
 
         if index < 0:
@@ -695,9 +712,9 @@ class QuizGUI:
 
         self.touche_reponse_active = False
 
-        self.quiz_output_window.bind("<Control_L>")
-        self.quiz_output_window.bind("<space>")
-        self.quiz_output_window.bind("<Control_R>")
+        self.quiz_output_window.unbind("<Control_L>")
+        self.quiz_output_window.unbind("<space>")
+        self.quiz_output_window.unbind("<Control_R>")
 
         self.afficher_sortie_quiz(
             "⭐\n\n"
@@ -737,11 +754,9 @@ class QuizGUI:
 
         self.quiz_jokers_label.config(
             text=
-            self.finalistes[0].nom + " : Ctrl gauche | "
-            +
-            self.finalistes[1].nom + " : Espace | "
-            +
-            self.finalistes[2].nom + " : Ctrl droit"
+            self.finalistes[0].nom + " (Ctrl gauche)   |   "
+            + self.finalistes[1].nom + " (Espace)   |   "
+            + self.finalistes[2].nom + " (Ctrl droit)"
         )
 
     def afficher_reponse_finale(self):
@@ -752,4 +767,9 @@ class QuizGUI:
         )
 
     def reactiver_reponses_finale(self):
+
+        self.touche_reponse_active = True
+
         self.activer_reponses_finales()
+
+        self.quiz_output_window.focus_force()
