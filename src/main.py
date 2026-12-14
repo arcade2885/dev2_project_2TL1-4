@@ -287,11 +287,12 @@ def main_terminal():
         print("3. Modifier scores")
         print("4. Question")
         if utilisateur == "Gerant":
-            print("5. ajouter question")
-        print("6. Quitter le jeu")
-        print("7. Changer d'utilisateur")
+            print("5. Ajouter une question")
+        print("6. Changer d'utilisateur")
+        print("7. Quitter le jeu")
+        print("8. Version Interface graphique")
         
-        input_choice = input("Choisissez une option (1-7) : ")
+        input_choice = input("Choisissez une option (1-8) : ")
         if input_choice == "1":
             gerer_equipes()
             
@@ -324,11 +325,11 @@ def main_terminal():
         elif input_choice == "5" and utilisateur == "Gerant":
             ajouter_question()
         elif input_choice == "6":
-            end_game()
-            break
+            utilisateur = login()
 
         elif input_choice == "7":
-            utilisateur = login()
+            end_game()
+            break
 
         elif input_choice == "8":
             main()
