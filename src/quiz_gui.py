@@ -717,7 +717,7 @@ class QuizGUI:
         self.quiz_output_window.unbind("<Control_R>")
 
         self.afficher_sortie_quiz(
-            "⭐\n\n"
+            "\n\nL'ÉQUIPE "
             +
             equipe.nom
             +
