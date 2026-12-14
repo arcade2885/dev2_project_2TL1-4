@@ -93,7 +93,7 @@ def gerer_equipes():
             
 def modifier_points():
     while True :
-        print("\n1. Ajouter points \n2. Retirer points \n3. Quitter")
+        print("\n1. Ajouter points \n2. Retirer points \n3. Retour au menu principal")
         choix = input("Choisissez une option 1-3: ")
         if choix == "1":
             list_equipes(mes_equipes)
@@ -102,15 +102,24 @@ def modifier_points():
             except ValueError:
                 print('Id non valide')
                 continue
-            
+
+
+
             try:
                 nbr_point = int(input("\n Point à ajouter: "))
             except ValueError:
                 print('Chiffre non valide')
                 continue
+
+            if nbr_point <= 0:
+                print("Le nombre de points doit être supérieur à 0.")
+                continue
+
+
             for equipe in mes_equipes:
                     if equipe.id == choix_equipe:
                         equipe.ajouterPoints(nbr_point)
+                        print(f"Score de {equipe.nom} mis à jour.")
             save_data(mes_equipes)
         elif choix == "2":
             list_equipes(mes_equipes)
@@ -124,6 +133,12 @@ def modifier_points():
             except ValueError:
                 print('Chiffre non valide')
                 continue
+
+            if nbr_point <= 0:
+                print("Le nombre de points doit être supérieur à 0.")
+                continue
+
+            
             for equipe in mes_equipes:
                     if equipe.id == choix_equipe:
                         if nbr_point > equipe.scoreTotal:
