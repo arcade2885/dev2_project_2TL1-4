@@ -46,6 +46,9 @@ class QuizGUI:
         self.jokers_actifs = {}
         self.points_ajoutes = {}
         self.equipes_departage_label = None
+        self.finalistes = []
+        self.question_finale = None
+        self.touche_reponse_active = False
 
         for equipe in self.equipes:
             self.jokers_actifs[equipe.id] = False
@@ -101,6 +104,7 @@ class QuizGUI:
         self.quiz_output_label.config(text=texte)
         self.quiz_output_window.deiconify()
         self.quiz_output_window.lift()
+        self.quiz_output_window.focus_force()
 
     def fermer_sortie_quiz(self):
         if (
@@ -454,50 +458,51 @@ class QuizGUI:
             return
 
         if len(classement) == 3:
-            self.afficher_sortie_quiz(
-                "Les équipes qualifiées sont :\n\n"
-                + "\n".join(e.nom for e in classement)
-            )
+            self.demarrer_manche_finale(classement)
+
             return
 
         score_troisieme = classement[2].scoreTotal
 
-        qualifiees = classement[:3]
+        # Vérification uniquement s'il existe une 4e équipe
+        if len(classement) > 3 and classement[3].scoreTotal == score_troisieme:
 
-        a_departager = []
+            a_departager = []
 
-        for equipe in classement:
-            if equipe.scoreTotal == score_troisieme:
-                a_departager.append(equipe)
+            for equipe in classement:
+                if equipe.scoreTotal == score_troisieme:
+                    a_departager.append(equipe)
 
-        if len(a_departager) == 0:
-            self.afficher_sortie_quiz(
-                "Les équipes qualifiées sont :\n\n"
-                + "\n".join(e.nom for e in qualifiees)
-            )
+            self.equipes_finalistes = []
+
+            self.departager_equipes(a_departager)
+
+
+        else:
+
+            qualifiees = classement[:3]
+
+            self.demarrer_manche_finale(qualifiees)
 
             # Plus tard :
             # self.demarrer_manche_finale(qualifiees)
 
-
-
-
-        else:
-            self.departager_equipes(a_departager)
-
     def departager_equipes(self, equipes):
+
+        self.equipes_departage = equipes
+
+        if not hasattr(self, "equipes_finalistes"):
+            self.equipes_finalistes = []
+
         self.vider_fenetre()
         self.fenetre.title("Manche de départage")
-        self.equipes_departage = equipes
-        self.equipes_departage_label.config(
-            text="Équipes au départage :\n"
-                 + "\n".join(e.nom for e in equipes)
+
+        self.afficher_sortie_quiz(
+            "Équipes au départage :\n"
+            + "\n".join(e.nom for e in equipes)
         )
 
         if not self.mes_questions:
-            self.afficher_sortie_quiz(
-                "Aucune question disponible."
-            )
             return
 
         tk.Label(
@@ -519,8 +524,6 @@ class QuizGUI:
         tk.Button(
             self.fenetre,
             text="Choisir la question",
-            font=self.bouton_font,
-            width=self.bouton_width,
             command=lambda: self.afficher_question_departage(
                 choix.current(),
                 equipes
@@ -576,16 +579,177 @@ class QuizGUI:
             ).pack(pady=5)
 
     def gagner_departage(self, equipe):
-        equipe.ajouterPoints(1)
+
+        # l'équipe gagne sa place en finale
+        self.equipes_finalistes.append(equipe)
+
+        # elle sort du départage
+        if equipe in self.equipes_departage:
+            self.equipes_departage.remove(equipe)
 
         try:
             self.save_teams(self.equipes)
         except OSError:
             pass
 
+        # Si on a 3 finalistes
+        if len(self.equipes_finalistes) == 3:
+            self.afficher_sortie_quiz(
+                "Les équipes qualifiées pour la finale sont :\n\n"
+                +
+                "\n".join(
+                    e.nom for e in self.equipes_finalistes
+                )
+            )
+
+            self.demarrer_manche_finale(
+                self.equipes_finalistes
+            )
+
+            return
+
+        # Sinon on continue le départage
         self.afficher_sortie_quiz(
-            equipe.nom + " gagne le départage !\n"
-                         "1 point supplémentaire est ajouté."
+            equipe.nom + " gagne sa place en finale !\n\n"
+                         "Places restantes : "
+            +
+            str(3 - len(self.equipes_finalistes))
         )
 
-        self.afficher_questions()
+        self.departager_equipes(
+            self.equipes_departage
+        )
+
+    def demarrer_manche_finale(self, finalistes):
+
+        self.finalistes = finalistes
+
+        self.vider_fenetre()
+        self.fenetre.title("Manche finale")
+
+        tk.Label(
+            self.fenetre,
+            text="Manche finale",
+            font=self.titre_font
+        ).pack(pady=20)
+
+        tk.Label(
+            self.fenetre,
+            text="Choisissez la question",
+            font=self.sous_titre_font
+        ).pack(pady=15)
+
+        choix = ttk.Combobox(
+            self.fenetre,
+            values=[q.question for q in self.mes_questions],
+            state="readonly",
+            width=80
+        )
+
+        choix.current(0)
+        choix.pack(pady=15)
+
+        tk.Button(
+            self.fenetre,
+            text="Afficher la question",
+            font=self.bouton_font,
+            command=lambda:
+            self.afficher_question_finale(
+                choix.current()
+            )
+        ).pack(pady=10)
+
+        tk.Button(
+            self.fenetre,
+            text="Afficher la réponse",
+            font=self.bouton_font,
+            command=self.afficher_reponse_finale
+        ).pack(pady=10)
+
+        tk.Button(
+            self.fenetre,
+            text="Réactiver les réponses",
+            font=self.bouton_font,
+            command=self.reactiver_reponses_finale
+        ).pack(pady=10)
+
+    def afficher_question_finale(self, index):
+
+        if index < 0:
+            return
+
+        self.question_finale = self.mes_questions[index]
+
+        self.afficher_sortie_quiz(
+            "Question finale :\n\n"
+            +
+            self.question_finale.question
+        )
+
+        self.activer_reponses_finales()
+
+    def reponse_finale(self, equipe):
+
+        if not self.touche_reponse_active:
+            return
+
+        self.touche_reponse_active = False
+
+        self.quiz_output_window.bind("<Control_L>")
+        self.quiz_output_window.bind("<space>")
+        self.quiz_output_window.bind("<Control_R>")
+
+        self.afficher_sortie_quiz(
+            "⭐\n\n"
+            +
+            equipe.nom
+            +
+            "\n\nA RÉPONDU !"
+        )
+
+    def activer_reponses_finales(self):
+
+        self.touche_reponse_active = True
+
+        self.quiz_output_window.bind(
+            "<Control_L>",
+            lambda event:
+            self.reponse_finale(
+                self.finalistes[0]
+            )
+        )
+
+        self.quiz_output_window.bind(
+            "<space>",
+            lambda event:
+            self.reponse_finale(
+                self.finalistes[1]
+            )
+        )
+
+        self.quiz_output_window.bind(
+            "<Control_R>",
+            lambda event:
+            self.reponse_finale(
+                self.finalistes[2]
+            )
+        )
+
+        self.quiz_jokers_label.config(
+            text=
+            self.finalistes[0].nom + " : Ctrl gauche | "
+            +
+            self.finalistes[1].nom + " : Espace | "
+            +
+            self.finalistes[2].nom + " : Ctrl droit"
+        )
+
+    def afficher_reponse_finale(self):
+        self.afficher_sortie_quiz(
+            "Réponse :\n\n"
+            +
+            self.question_finale.reponse
+        )
+
+    def reactiver_reponses_finale(self):
+        self.activer_reponses_finales()
