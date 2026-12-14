@@ -45,6 +45,7 @@ class QuizGUI:
         self.quiz_jokers_label = None
         self.jokers_actifs = {}
         self.points_ajoutes = {}
+        self.equipes_departage_label = None
 
         for equipe in self.equipes:
             self.jokers_actifs[equipe.id] = False
@@ -84,6 +85,14 @@ class QuizGUI:
                 justify="center",
             )
             self.quiz_output_label.pack(expand=True, pady=25)
+
+            self.equipes_departage_label = tk.Label(
+                self.quiz_output_window,
+                text="",
+                font=self.texte_font,
+                bg="#f0f0f0",
+            )
+            self.equipes_departage_label.pack(pady=10)
 
         noms_equipes = ", ".join(self.equipes_joker_actif) or "personne"
         self.quiz_jokers_label.config(
@@ -141,6 +150,9 @@ class QuizGUI:
         self.vider_fenetre()
         self.fenetre.title("Soiré Quiz")
         self.fenetre.geometry(self.taille_fenetre)
+
+        if self.equipes_departage_label:
+            self.equipes_departage_label.config(text="")
 
         for equipe in self.equipes:
             if equipe.id not in self.jokers_actifs:
@@ -420,10 +432,160 @@ class QuizGUI:
         tk.Button(
             self.fenetre,
             text="Manche finale",
-            command=lambda: print("afficher_manche_finale"),
+            command=self.afficher_manche_finale,
         ).pack(pady=15)
         tk.Button(
             self.fenetre,
             text="Retour au menu principal",
             command=self.afficher_menu_principal,
         ).pack(pady=15)
+
+    def afficher_manche_finale(self):
+        classement = sorted(
+            [equipe for equipe in self.equipes if equipe.scoreTotal > 0],
+            key=lambda equipe: equipe.scoreTotal,
+            reverse=True
+        )
+
+        if len(classement) < 3:
+            self.afficher_sortie_quiz(
+                "Il faut au moins trois équipes pour jouer la manche finale."
+            )
+            return
+
+        if len(classement) == 3:
+            self.afficher_sortie_quiz(
+                "Les équipes qualifiées sont :\n\n"
+                + "\n".join(e.nom for e in classement)
+            )
+            return
+
+        score_troisieme = classement[2].scoreTotal
+
+        qualifiees = classement[:3]
+
+        a_departager = []
+
+        for equipe in classement:
+            if equipe.scoreTotal == score_troisieme:
+                a_departager.append(equipe)
+
+        if len(a_departager) == 0:
+            self.afficher_sortie_quiz(
+                "Les équipes qualifiées sont :\n\n"
+                + "\n".join(e.nom for e in qualifiees)
+            )
+
+            # Plus tard :
+            # self.demarrer_manche_finale(qualifiees)
+
+
+
+
+        else:
+            self.departager_equipes(a_departager)
+
+    def departager_equipes(self, equipes):
+        self.vider_fenetre()
+        self.fenetre.title("Manche de départage")
+        self.equipes_departage = equipes
+        self.equipes_departage_label.config(
+            text="Équipes au départage :\n"
+                 + "\n".join(e.nom for e in equipes)
+        )
+
+        if not self.mes_questions:
+            self.afficher_sortie_quiz(
+                "Aucune question disponible."
+            )
+            return
+
+        tk.Label(
+            self.fenetre,
+            text="Choisissez la question de départage",
+            font=self.sous_titre_font,
+        ).pack(pady=30)
+
+        choix = ttk.Combobox(
+            self.fenetre,
+            values=[q.question for q in self.mes_questions],
+            state="readonly",
+            width=80,
+        )
+
+        choix.current(0)
+        choix.pack(pady=20)
+
+        tk.Button(
+            self.fenetre,
+            text="Choisir la question",
+            font=self.bouton_font,
+            width=self.bouton_width,
+            command=lambda: self.afficher_question_departage(
+                choix.current(),
+                equipes
+            ),
+        ).pack(pady=15)
+
+    def afficher_question_departage(self, index, equipes):
+        self.vider_fenetre()
+        self.fenetre.title("Question départage")
+
+        question = self.mes_questions[index]
+
+        self.afficher_sortie_quiz(
+            "Question :\n\n" + question.question
+        )
+
+        tk.Label(
+            self.fenetre,
+            text="Équipes au départage :\n\n"
+                 + "\n".join(e.nom for e in equipes),
+            font=self.texte_font,
+        ).pack(pady=20)
+
+        tk.Button(
+            self.fenetre,
+            text="Afficher la réponse",
+            command=lambda: self.afficher_reponse_departage(
+                question,
+                equipes
+            ),
+        ).pack(pady=15)
+
+    def afficher_reponse_departage(self, question, equipes):
+        self.vider_fenetre()
+        self.fenetre.title("Réponse départage")
+
+        self.afficher_sortie_quiz(
+            "Réponse :\n\n" + question.reponse
+        )
+
+        tk.Label(
+            self.fenetre,
+            text="Quelle équipe a répondu ?",
+            font=self.texte_font,
+        ).pack(pady=20)
+
+        for equipe in equipes:
+            tk.Button(
+                self.fenetre,
+                text=equipe.nom,
+                width=20,
+                command=lambda e=equipe: self.gagner_departage(e)
+            ).pack(pady=5)
+
+    def gagner_departage(self, equipe):
+        equipe.ajouterPoints(1)
+
+        try:
+            self.save_teams(self.equipes)
+        except OSError:
+            pass
+
+        self.afficher_sortie_quiz(
+            equipe.nom + " gagne le départage !\n"
+                         "1 point supplémentaire est ajouté."
+        )
+
+        self.afficher_questions()
