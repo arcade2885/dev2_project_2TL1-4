@@ -96,11 +96,13 @@ def modifier_points():
                 choix_equipe =int(input("Choix d'équipe: "))
             except ValueError:
                 print('Id non valide')
+                continue
             
             try:
                 nbr_point = int(input("\n Point à ajouter: "))
             except ValueError:
                 print('Chiffre non valide')
+                continue
             for equipe in mes_equipes:
                     if equipe.id == choix_equipe:
                         equipe.ajouterPoints(nbr_point)
@@ -111,13 +113,18 @@ def modifier_points():
                 choix_equipe =int(input("Choix d'équipe: "))
             except ValueError:
                 print('Id non valide')
+                continue
             try:
                 nbr_point = int(input("\n Point à retirer: "))
             except ValueError:
                 print('Chiffre non valide')
+                continue
             for equipe in mes_equipes:
                     if equipe.id == choix_equipe:
-                        equipe.retirerPoints(nbr_point)
+                        if nbr_point > equipe.scoreTotal:
+                            print(f"Impossible : {equipe.nom} n'a que {equipe.scoreTotal} points.")
+                        else:
+                            equipe.retirerPoints(nbr_point)
             save_data(mes_equipes)
         elif choix == "3":
             break
@@ -128,16 +135,30 @@ def modifier_points():
 def ajouter_question():
     question_txt = input("entré la question: ")
     reponse_txt = input("entré la réponse: ")
-    try:
-        nbr_point = int(input('nombre de points: '))
-    except ValueError:
-        print("pas un nombre")
-    add_diff = input('ajouter difficulté oui/non: ')
-    difficulter =""
-    if add_diff == "oui":
-        difficulter = input('difficulté')
-    mes_questions.append(CreerQuestion(question_txt,reponse_txt,nbr_point,difficulter))
+    if question_txt.strip() == "" or reponse_txt.strip() == "":
+        print("Veuillez remplir tous les champs")
+        return
+
+    choix = input("Choix de la difficulté : 1. Inconnue  2. Facile  3. Moyenne  4. Difficile : ")
+    dificulter = ""
+    nombre_de_point = 1
+
+    if choix == "2":
+        dificulter = "Facile"
+
+    elif choix == "3":
+        dificulter = "Moyenne"
+        nombre_de_point = 2
+
+
+    elif choix == "4":
+        dificulter = "Difficile"
+        nombre_de_point = 3
+
+    mes_questions.append(CreerQuestion(question_txt, reponse_txt, nombre_de_point, dificulter))
     save_data_question(mes_questions)
+
+
 
 
 def add_points(jokers, points_question):
@@ -298,6 +319,10 @@ def main_terminal():
 
         elif input_choice == "7":
             utilisateur = login()
+
+        elif input_choice == "8":
+            main()
+            break
 
 if __name__ == "__main__":
     main()
