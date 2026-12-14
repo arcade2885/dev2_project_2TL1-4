@@ -96,11 +96,13 @@ def modifier_points():
                 choix_equipe =int(input("Choix d'équipe: "))
             except ValueError:
                 print('Id non valide')
+                continue
             
             try:
                 nbr_point = int(input("\n Point à ajouter: "))
             except ValueError:
                 print('Chiffre non valide')
+                continue
             for equipe in mes_equipes:
                     if equipe.id == choix_equipe:
                         equipe.ajouterPoints(nbr_point)
@@ -111,13 +113,18 @@ def modifier_points():
                 choix_equipe =int(input("Choix d'équipe: "))
             except ValueError:
                 print('Id non valide')
+                continue
             try:
                 nbr_point = int(input("\n Point à retirer: "))
             except ValueError:
                 print('Chiffre non valide')
+                continue
             for equipe in mes_equipes:
                     if equipe.id == choix_equipe:
-                        equipe.retirerPoints(nbr_point)
+                        if nbr_point > equipe.scoreTotal:
+                            print(f"Impossible : {equipe.nom} n'a que {equipe.scoreTotal} points.")
+                        else:
+                            equipe.retirerPoints(nbr_point)
             save_data(mes_equipes)
         elif choix == "3":
             break
@@ -298,6 +305,10 @@ def main_terminal():
 
         elif input_choice == "7":
             utilisateur = login()
+
+        elif input_choice == "8":
+            main()
+            break
 
 if __name__ == "__main__":
     main()
