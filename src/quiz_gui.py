@@ -64,6 +64,10 @@ class QuizGUI:
             self.quiz_output_window.geometry(self.taille_fenetre)
             self.quiz_output_window.resizable(False, False)
             self.quiz_output_window.transient(self.fenetre)
+            self.quiz_output_window.protocol(
+                "WM_DELETE_WINDOW",
+                self.fermer_sortie_quiz,
+            )
 
             tk.Label(
                 self.quiz_output_window,
@@ -115,6 +119,7 @@ class QuizGUI:
         self.quiz_output_window = None
         self.quiz_output_label = None
         self.quiz_jokers_label = None
+        self.equipes_departage_label = None
 
     def changer_joker(self, equipe, bouton, jokers_label):
         if self.jokers_actifs[equipe.id]:
@@ -148,19 +153,17 @@ class QuizGUI:
         self.afficher_sortie_quiz("En attente de la question.")
 
     def afficher_quiz(self):
-        self.equipes_joker_actif.clear()
-        self.equipes_joker_actif_ids.clear()
+        self.reinitialiser_jokers_manche()
         self.boutons_joker.clear()
         self.vider_fenetre()
         self.fenetre.title("Soiré Quiz")
         self.fenetre.geometry(self.taille_fenetre)
 
-        if self.equipes_departage_label:
+        if (
+            self.equipes_departage_label is not None
+            and self.equipes_departage_label.winfo_exists()
+        ):
             self.equipes_departage_label.config(text="")
-
-        for equipe in self.equipes:
-            if equipe.id not in self.jokers_actifs:
-                self.jokers_actifs[equipe.id] = False
 
         if not self.equipes:
             tk.Label(
@@ -242,6 +245,12 @@ class QuizGUI:
             width=self.bouton_width,
             command=self.afficher_menu_principal,
         ).pack(pady=10)
+
+    def reinitialiser_jokers_manche(self):
+        self.equipes_joker_actif.clear()
+        self.equipes_joker_actif_ids.clear()
+        for equipe in self.equipes:
+            self.jokers_actifs[equipe.id] = False
 
     def afficher_questions(self):
         self.vider_fenetre()
@@ -344,8 +353,7 @@ class QuizGUI:
                 if self.jokers_actifs[equipe.id]:
                     points_a_ajouter *= 2
 
-                    self.jokers_actifs[equipe.id] = True
-                    equipe.jokerUtilise = False
+                    self.jokers_actifs[equipe.id] = False
                     self.equipes_joker_actif_ids.discard(equipe.id)
 
                     if equipe.nom in self.equipes_joker_actif:
