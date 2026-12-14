@@ -49,7 +49,12 @@ def list_equipes(mes_equipes):
     else:
         print("\n Équipes existantes :")
         for equipe in mes_equipes:
-            print(equipe)
+
+            
+            if equipe.jokerUtilise:
+                print(equipe, "- joker utilisé")
+            else:
+                print(equipe, "- joker disponible")
 
 
 
@@ -61,6 +66,8 @@ def supp_equipe(mes_equipes:list,Id_equipe:int)->list:
     Post : l'équipe correspondante est retirée de mes_equipes. Si aucun
     identifiant ne correspond, la liste reste inchangée.
     """
+
+
     for equipe in mes_equipes:
         if equipe.id == Id_equipe:
             mes_equipes.remove(equipe)
@@ -103,5 +110,11 @@ def renommer_equipe(mes_equipes):
             if equipe_renommer == "":
                 print("Impossible de renommé une équipe avec rien")
                 return
+
+            if equipe_renommer in [eq.nom for eq in mes_equipes]:
+                print("Une équipe s'appelle déjà comme cela")
+                return
+
+            
             e.nom = equipe_renommer
             return

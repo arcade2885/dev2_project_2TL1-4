@@ -75,6 +75,10 @@ def gerer_equipes():
                 print("Veuillez entrer un identifiant numérique.")
                 continue
 
+            if input("Supprimer cette équipe ? oui/non : ") != "oui":
+                continue
+            
+
             supp_equipe(mes_equipes, id_equipe)
             save_data(mes_equipes)
             
@@ -189,8 +193,11 @@ def add_points(jokers, points_question):
     print("Aucune équipe n'est lier a cette id")
 
 def reset_scores():
+    if input("Remettre tous les scores à 0 ? oui/non : ") != "oui":
+        return
     for equipe in mes_equipes:
         equipe.scoreTotal = 0
+        equipe.jokerUtilise = False
     save_data(mes_equipes)
     print("Scores réinitialisés pour toutes les équipes.")
 
@@ -238,6 +245,9 @@ def afficherReponse(choix1,listeQuestion):
 def new_team():
     try:
         input_nom = input("Entrez le nom de la nouvelle équipe : ")
+        if input_nom == "":
+            print("Veuillez entrer un nom d'équipe")
+            return
         new_team = CreerEquipe(input_nom, mes_equipes)
         mes_equipes.append(new_team)
         save_data(mes_equipes)
