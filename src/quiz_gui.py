@@ -682,6 +682,14 @@ class QuizGUI:
             command=self.reactiver_reponses_finale
         ).pack(pady=10)
 
+        tk.Button(
+            self.fenetre,
+            text="Retour au menu principal",
+            font=self.bouton_font,
+            width=self.bouton_width,
+            command=self.afficher_menu_principal,
+        ).pack(pady=10)
+
         self.afficher_sortie_quiz(
             "Finale prête !\n\n"
             +
