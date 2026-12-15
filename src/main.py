@@ -142,9 +142,10 @@ def modifier_points():
             for equipe in mes_equipes:
                     if equipe.id == choix_equipe:
                         if nbr_point > equipe.scoreTotal:
-                            print(f"Impossible : {equipe.nom} n'a que {equipe.scoreTotal} points.")
+                            print(f"Impossible de retirer {nbr_point} points : {equipe.nom} n'a que {equipe.scoreTotal} points.")
                         else:
                             equipe.retirerPoints(nbr_point)
+                            print(f"Score de {equipe.nom} mis à jour.")
             save_data(mes_equipes)
         elif choix == "3":
             break
@@ -203,6 +204,7 @@ def add_points(jokers, points_question):
             points = points_question
             if equipe.id in jokers:
                 points *= 2
+                equipe.utiliserJoker()
             equipe.ajouterPoints(points)
             print(f"\n{points} points ajoutés à l'équipe {equipe.nom}.")
             save_data(mes_equipes)

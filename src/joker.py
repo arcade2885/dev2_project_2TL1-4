@@ -3,40 +3,77 @@ def activer_joker(equipe, question, participation):
     if equipe.jokerUtilise:
         return "Refus du joker. joker déjà utiliser"
    
-    equipe.utiliserJoker()
+
     participation.jokerActif = True
     return "Joker accepter et activé"
     
 
 def utiliser_joker(equipes, question, participations):
-    choix = input("Activé le joker pour une equipé ? oui/non : ")
+    # choix = input("Activé le joker pour une equipé ? oui/non : ")
     # state_jocker = False
     # if choix == "oui":
         # state_jocker = True
-    jokers = []
-    while choix == "oui":
-        nb = 0
-        for e in equipes:
-            print(nb, e.nom)
-            nb = nb + 1
 
-        try:
-            choixNumeroEquipe = int(input("Choisissez l'équipe qui veut utiliser son joker : "))
-        except ValueError:
-            choixNumeroEquipe = -1
-        
-        if choixNumeroEquipe < 0 or choixNumeroEquipe >= len(equipes):
-            print("Numéro invalide veuillez entrer un numéro valide!")
+    """
+    pre: 
+    post:
+    """
+
+    jokers = []
+    while True:
+        print("Jokers :")
+
+        for i in range(len(equipes)):
+            equipe = equipes[i]
+
+            if equipe.jokerUtilise:
+                text = "Joker utilisé"
+
+            elif equipe.id in jokers:
+                text = "Desactiver"
+
+            else:
+                text = "Activer"
+
+            print(equipe.id, equipe.nom, " ", text)
+
+        noms = []
+        for equipe in equipes:
+            if equipe.id in jokers:
+                noms.append(equipe.nom)
+
+        if noms:
+            print("Jokers activés par :", ", ".join(noms))
 
         else:
+            print("Jokers activés par : personne")
 
-            equipe = equipes[choixNumeroEquipe]
-            participation = participations[equipe.id]
-            message = activer_joker(equipe, question, participation)
-            print(message)
-            if message == "Joker accepter et activé":
-                jokers.append(equipe.id)
 
-        choix = input("Une autre équipe souhaite utilisé son joker ? oui/non : ")
-    return jokers
-        
+        print("C. Commencer la manche")
+        print("R. Retour au menu principal")
+        choix = input("Numéro de l'équipe, C ou R : ")
+
+        if choix == "c" or choix == "C":
+            return jokers
+        if choix == "R" or choix == "r":
+            return None
+
+        equipe_choisie = None
+        for equipe in equipes:
+            if str(equipe.id) == choix:
+                equipe_choisie = equipe
+
+        if equipe_choisie is None:
+            print("Numéro pas valide veuillez entrer un numéro valide!")
+
+        else:
+            if equipe_choisie.id in jokers:
+                jokers.remove(equipe_choisie.id)
+                participations[equipe_choisie.id].jokerActif = False
+
+            else:
+                mess = activer_joker(equipe_choisie, question, participations[equipe_choisie.id])
+                print(mess)
+
+                if mess == "Joker accepter et activé":
+                    jokers.append(equipe_choisie.id)
