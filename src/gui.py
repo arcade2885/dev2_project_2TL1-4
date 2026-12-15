@@ -53,6 +53,7 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
         choix_user.current(0)
         choix_user.pack(pady=10)
 
+
         password_frame = tk.Frame(fenetre, bg="#f0f0f0")
         password_frame.pack(pady=10)
         password_label = tk.Label(
@@ -95,6 +96,14 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
             command=valider_login,
         ).pack(pady=10)
 
+
+        tk.Button(
+                    fenetre,
+                    text="Version Terminal",
+                    command=afficher_terminal,
+                ).pack()
+
+
     def afficher_menu_principal():
         quiz_interface.fermer_sortie_quiz()
         vider_fenetre()
@@ -112,11 +121,7 @@ def gui(equipes, question, participations, mes_questions, menu_actions):
             ("Changer d'utilisateur", login),
             ("Quitter le jeu", quitter),
         ]
-        tk.Button(
-            fenetre,
-            text="Version Terminal",
-            command=afficher_terminal,
-        ).place(x=-10, y=-10)
+
         if utilisateur == "Gerant":
             options.insert(-2, ("Ajouter une question", afficher_ajout_question))
 
