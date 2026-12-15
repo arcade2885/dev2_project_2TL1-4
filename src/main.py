@@ -226,16 +226,25 @@ def afficherQuestion(listeQuestion):
     Pre: listeQuestion à au moins 1 question
     Post: un numéro est choisi, la question est affiché et le numéro choisi est retourné
     """
-    choix1=0
 
-    while choix1 < 1 or choix1 > 3:
-        print("Entrer 1, 2 ou 3 :")
-        choix1 = int(input())
+    for i in range(len(listeQuestion)):
+        print(i + 1, listeQuestion[i].question)
+    print("0 Retour au menu principal")
 
-        if choix1 < 1 or choix1 > 3:
+
+    choix1= -1
+
+    while choix1 < 0 or choix1 > len(listeQuestion):
+        try:
+            choix1 = int(input("Quelle question voulez vous choisir : "))
+        except ValueError:
+            choix1 = -1
+
+        if choix1 < 0 or choix1 > len(listeQuestion):
             print("Choix invalide, recommencez.")
 
-    print(listeQuestion[choix1-1].question)
+    if choix1 != 0:
+        print("\nQuestion :", listeQuestion[choix1 - 1].question)
 
     return choix1
 
@@ -247,17 +256,17 @@ def afficherReponse(choix1,listeQuestion):
     choix2=""
 
     while choix2 !="oui":
-        print("Voulez-vous affiché la réponse ? oui/non/quitter")
+        print("Voulez-vous afficher la réponse ? oui = afficher la réponse / quitter = retour aux questions")
 
         choix2 = str(input())
 
         if choix2 == "oui":
             print("Réponse :",listeQuestion[choix1-1].reponse)
         elif choix2 == "quitter":
-            break
+            return False
         else:
             print("Et maintenant ?.")
-
+    return True
 
 
 
