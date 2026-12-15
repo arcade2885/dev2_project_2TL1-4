@@ -358,7 +358,7 @@ def new_team():
         print(e)
 
 def end_game():
-    print("Merci d'avoir joué !")
+    #print("Merci d'avoir joué !")
     save_data(mes_equipes)
 
 
