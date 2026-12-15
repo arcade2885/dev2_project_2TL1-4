@@ -191,25 +191,50 @@ def add_points(jokers, points_question):
     ou de 2 points si jocker est vrai, puis les équipes sont sauvegardées. Si aucun identifiant ne correspond, aucun score n'est modifié.
 
     """
-    for i in range(len(mes_equipes)):
-        print(f"Équipe {mes_equipes[i].nom} ID: {mes_equipes[i].id}")
-    print('\n Quelle équipe a reçu les points ?')
-    try:
-        input_choice = int(input("Entrez le ID de l'équipe : "))
-    except ValueError:
-        print("Entrer un chiffre et pas une lettre ou un id valide")
-        return
-    for equipe in mes_equipes:
-        if equipe.id == input_choice:  
-            points = points_question
-            if equipe.id in jokers:
-                points *= 2
-                equipe.utiliserJoker()
-            equipe.ajouterPoints(points)
-            print(f"\n{points} points ajoutés à l'équipe {equipe.nom}.")
-            save_data(mes_equipes)
+    points_donnes = {}
+    while True:
+        print("Quelle équipes a répondu ?")
+
+        for equipe in mes_equipes:
+            if equipe.id in points_donnes:
+                text = "Annuler"
+            else:
+                text = "Ajouter les points"
+            print(f"id {equipe.id} : {equipe.nom} ({equipe.scoreTotal} points) : {text}")
+
+        try: 
+            choix = int(input("Entrez le ID de l'équipe (0 pour terminer) : "))
+
+        except ValueError:
+            print("Entrer un chiffre et pas une lettre")
+            continue
+
+        if choix == 0:
             return
-    print("Aucune équipe n'est lier a cette id")
+
+        trouvee = False
+        for equipe in mes_equipes:
+            if equipe.id == choix:
+                trouvee = True
+                if equipe.id in points_donnes:
+                    equipe.retirerPoints(points_donnes[equipe.id])
+                    del points_donnes[equipe.id]
+                    print(f"Points annulés pour {equipe.nom}.")
+
+                else:
+                    points = points_question
+                    if equipe.id in jokers:
+                        points *= 2
+                        equipe.utiliserJoker()
+                        jokers.remove(equipe.id)
+
+                    equipe.ajouterPoints(points)
+                    points_donnes[equipe.id] = points
+                    print(f"\n{points} points ajoutés à l'équipe {equipe.nom}.")
+                save_data(mes_equipes)
+
+            if not trouvee:
+                print("Aucune équipe n'est lier a cette id")
 
 def reset_scores():
     if input("Remettre tous les scores à 0 ? oui/non : ") != "oui":
