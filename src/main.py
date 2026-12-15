@@ -294,6 +294,55 @@ def afficherReponse(choix1,listeQuestion):
     return True
 
 
+def quiz():
+    if not mes_equipes:
+        print("Aucune equipe existe.")
+        return
+
+    while True:
+        participations = {}
+        for e in mes_equipes:
+            p = Participation()
+            p.jokerActif = False
+            participations[e.id] = p
+
+
+        jokers = utiliser_joker(mes_equipes, question, participations)
+        if jokers is None:
+            return
+
+        if not mes_questions:
+            print("Aucune question n'existe")
+            continue
+
+
+        reponse_affiche = False
+        while not reponse_affiche:
+            choix = afficherQuestion(mes_questions)
+
+            if choix == 0:
+                return
+            reponse_affiche = afficherReponse(choix, mes_questions)
+
+        add_points(jokers, mes_questions[choix - 1].points)
+
+        print("1. Prochaine manche")
+        print("2. Manche final")
+        print("3. Retour au menu")
+
+        deux_choix = input("Choisissez une option (1-3) : ")
+
+        if deux_choix == "1":
+            continue
+
+        elif deux_choix == "2":
+            print("La manche finale n'est pas encore disponible dans le terminal.")
+            return
+
+        else: return
+        
+        
+
 
 def new_team():
     try:
@@ -332,7 +381,7 @@ def login():
 
 
 def main_terminal():
-    jocker_active = False
+    
     utilisateur = login()
     while True:
         print("\nMenu principal :")
@@ -356,26 +405,7 @@ def main_terminal():
         elif input_choice == "3":
             modifier_points()
         elif input_choice == "4":
-            while True:
-                participations = {}
-                for e in mes_equipes:
-                    p = Participation()
-                    p.jokerActif = False # à changer plus tard
-                    participations[e.id] = p
-
-                jocker_active =utiliser_joker(mes_equipes, question, participations)
-
-                choix = afficherQuestion(mes_questions)
-                afficherReponse(choix, mes_questions)
-                add_points(jocker_active, mes_questions[choix - 1].points)
-                print(afficher_classement(mes_equipes))
-                print("\n1. Continuer avec une autre question")
-                print("2. Retour au menu principal")
-                sub_choice = input("Choisissez une option (1-2) : ")
-                if sub_choice == "1":
-                    continue
-                elif sub_choice == "2":
-                    break
+            quiz()
         elif input_choice == "5" and utilisateur == "Gerant":
             ajouter_question()
         elif input_choice == "6":
